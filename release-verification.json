@@ -1,163 +1,59 @@
 {
-  "version": "0.18",
-  "status": "Deployed; automated checks, live browser reconstruction and package integrity passed",
-  "generatedAt": "2026-10-20T19:32:04.810429+00:00",
+  "version": "0.19",
+  "status": "Implemented and tested locally; publication pending",
+  "generatedAt": "2026-12-09T20:24:38.383914+00:00",
   "site": "https://spectra.churchofmalware.org/",
   "sourceRepository": "https://git.churchofmalware.org/ek0mssavi0r/SPECTRA",
   "githubRepository": "https://github.com/ekomsSavior/SPECTRA",
-  "baselineWorkerVersion": "715b251b-179f-42b7-aa57-b137c45728a0",
-  "baselineGitCommit": "14c0b5210230191bc1ace85ae6e84416d9252f75",
+  "baselineGitCommit": "63238da78f",
   "engineAssetRoot": "/engines/v018/",
-  "workerVersion": "255e86d3-304f-4743-9ab0-e6729b0a12ab",
-  "checksPassed": 408,
+  "checksPassed": 455,
   "testGroups": {
-    "nodeTests": 379,
+    "fullRunNodeTests": 422,
     "managedWasm": 7,
     "managedDependencies": 8,
-    "generatedHarnessMetadata": 14,
-    "androidTestsIncludedInNodeTests": 23,
-    "finalAndroidRerun": 23
-  },
-  "semanticVerification": {
-    "fixture": "benign Android Training and SecondDex reconstructed Java",
-    "casesPassed": 2977,
-    "method": "Compile reconstructed Java and verify expected outputs; no sample APK execution"
-  },
-  "externalFixtureVerification": {
-    "source": "https://github.com/androguard/androguard/blob/master/tests/data/APK/hello-world.apk",
-    "sha256": "f427a0ebe0bca97b9acf6cd2a2a01c37a7d3762841810fc54a7191ec637330b2",
-    "classes": 2119,
-    "members": 438,
-    "resourceEntries": 3469,
-    "outcome": "Manifest and resources decoded; MainActivity$1 reconstructed; framework dependencies explicitly missing",
-    "redistributed": false
+    "harnessMetadata": 14,
+    "finalCrashRerun": 42,
+    "uniqueAdditionalCrashCases": 4
   },
   "browserQA": [
-    "Multidex inventory and repeated worker requests; Training and SecondDex reconstruction",
-    "Cross-DEX source reference navigates to Training and reconstructs it",
-    "Original DEX method-byte evidence and decoded manifest",
-    "Android lesson 6/6, prepared evidence inventory, workspace save and full reload/resume with historical milestones",
-    "390 px viewport: page width 375 px; Java horizontally scrolls inside its panel; console errors absent; desktop layout check only",
-    "Public v0.18: normal Cloudflare verification completed; multidex inventory and SecondDex Java reconstruction run on production",
-    "Public v0.18: binary Android manifest decoded and native libtraining.so opened as an ELF child investigation",
-    "Public v0.18: extracted native library spectra_add reconstructed by Ghidra as the expected addition; no browser console errors"
+    "Local minidump file picker and benign demo",
+    "PDB identity matching; symbol search and stack labels",
+    "Packet fields 4/7, pointer to LAB, typed-view clearing on navigation",
+    "Unavailable address produces 256 missing bytes",
+    "Downloaded JSON report inspected; correct hashes and no dump bytes",
+    "Close/reopen clears symbols",
+    "390 px viewport: document and scroll widths 375 px; tables scroll internally"
   ],
-  "deviceAcceptance": {
-    "reportDate": "2026-10-18",
-    "releaseTested": "0.16",
-    "reportedResult": "User tested on iPad and phone; all is well",
-    "deviceModelsOSAndDetailedSteps": "not supplied"
-  },
   "pendingAcceptance": [
-    "Physical iPad/iPhone/Android reconstruction and export checks for v0.18",
-    "VoiceOver and representative assistive technology",
-    "Total browser/device memory and tab eviction",
-    "Persistent/process/hardware history extensions remain separate work"
+    "Broader real Windows dump corpus and metadata-based unwinding",
+    "Physical iPad/iPhone/Android memory and export measurements",
+    "VoiceOver/assistive-technology acceptance",
+    "Large production PDBs beyond current input limits"
   ],
+  "publication": {
+    "website": "Cloudflare authenticated; deploying tested release",
+    "github": "pending source sync",
+    "churchGit": "pending source sync"
+  },
   "manualsPublished": true,
+  "fieldGuideChapters": 25,
+  "fixtureProvenance": {
+    "teaching": "Synthetic Windows x64 dump; real LLVM-generated native PDB",
+    "independent": "LLVM 19.1.1 LLDB fizzbuzz_no_heap.dmp (Windows x86), unchanged",
+    "targetCodeExecuted": false
+  },
+  "deploymentDryRun": "passed; existing challenge and per-IP rate-limit bindings retained",
+  "edgeTestsPassed": 9,
   "packages": {
     "source": {
-      "bytes": 47465379,
-      "sha256": "8a3993ba5f1bfb8e9d4cc6c649fbf8c773e44329f9fd3de74afdeeb92fa8d384",
-      "members": 682
+      "bytes": 51132558,
+      "sha256": "2953c69d16bbfc3998d1a81bd617bd3a916c1491759fc128ae98dbf9ba47d3e9"
     },
     "offline": {
-      "bytes": 82231606,
-      "sha256": "09843ab1375fd47a2ee5415510b0e591d313a5067d537fa435f1fb8286904280",
-      "members": 211
+      "bytes": 89532550,
+      "sha256": "add04d28e4e8ac02a9d4afe9258052d7500d9ebc3e98ff8827ce181a29b59ec6"
     }
   },
-  "sourcePublication": {
-    "github": {
-      "releaseCommit": "860ebc13818e10eacd80c22528a650edf31a8069",
-      "branch": "main",
-      "pushed": true
-    },
-    "churchGit": {
-      "release": "0.18",
-      "branch": "main",
-      "publicationEvidence": "Repository commit history; the release file tree is mirrored to GitHub."
-    }
-  },
-  "manualPublication": {
-    "date": "2026-11-10",
-    "edition": 2,
-    "workerVersion": "8534ef54-da84-446e-805c-ec855b8e0332",
-    "previousWorkerVersion": "adb00b07-e578-43bc-8c0c-32431cb5912b",
-    "sourceCommit": "896bf06",
-    "githubPushed": true,
-    "churchGitPushed": true,
-    "checksPassed": 23,
-    "pdfPagesChecked": 167,
-    "practiceFilesChecked": 93,
-    "browserChecks": [
-      "Desktop Training ground cards, beginner and intermediate chapter filters",
-      "390 px browser viewport reading; not a physical-device test"
-    ],
-    "liveBrowserVerification": "Passed live Training ground cards, both HTML manuals, chapter search and resources library after normal Cloudflare verification.",
-    "packages": {
-      "source": {
-        "bytes": 50912511,
-        "sha256": "1312a008ceadd75b0cf1ca58d4d414a8fcadafa4720fc930af8b092b55717a79"
-      },
-      "offline": {
-        "bytes": 89108115,
-        "sha256": "a7b6d2db109e075325c0b3541391330844db788b0e1cc7e16a0c15e9e817929c"
-      }
-    },
-    "livePdfVerification": "Published PDFs passed local checks (167 pages). Live in-app PDF viewer rendered blank and download event was not exposed; live PDF viewing/download not confirmed.",
-    "churchGitStatus": "Church Git accepted the manual release through commit 3cdaf61; sign-in blocker resolved."
-  },
-  "fieldGuidePublication": {
-    "date": "2026-11-11",
-    "edition": "SPECTRA 0.18 \u00b7 Field guide, 11 November 2026",
-    "chapters": 24,
-    "words": 22097,
-    "ctfCampaigns": 8,
-    "ctfStages": 57,
-    "lessonRoutes": 6,
-    "automatedChecksPassed": 19,
-    "browserChecks": [
-      "24 chapters render",
-      "Search x64dbg resolves recording chapter",
-      "In-place chapter link preserves loaded sample",
-      "Open this section routes Android to Decompile without sample replacement",
-      "Standalone contents and anchors work",
-      "390 px viewport: no page overflow; reference tables scroll within keyboard-focusable regions"
-    ],
-    "packages": {
-      "source": {
-        "bytes": 51082507,
-        "sha256": "6fc6a1537821654192569878c618d943f914c29cd3afa300ddfd684e61ebc842"
-      },
-      "offline": {
-        "bytes": 89457563,
-        "sha256": "78ee6cac342416ccdeab308f1fa9f44a4857f9a502487c60a7643b705c2b5b4d"
-      }
-    },
-    "deployment": "published",
-    "githubPushed": true,
-    "churchGitPushed": true,
-    "previousWorkerVersion": "a652fec9-9d09-4719-a963-a9318f883876",
-    "workerVersion": "61321dd0-4b5c-42a9-9b90-99d26bf764b5",
-    "sourceCommit": "f2b7ceb",
-    "churchGitStatus": "Church Git accepted the tested field-guide update through commit fdf0fb5; publication is synchronized with GitHub.",
-    "liveBrowserVerification": "Published 24-chapter edition and standalone guide verified; search, cross-chapter navigation, current book links and edition 3 cards confirmed.",
-    "liveScreenshot": "work/field-guide-november/guide-live.jpg"
-  },
-  "manualPublicationEdition3": {
-    "date": "2026-11-11",
-    "edition": 3,
-    "workerVersion": "a652fec9-9d09-4719-a963-a9318f883876",
-    "beginner": {
-      "chapters": 35,
-      "pages": 96
-    },
-    "intermediate": {
-      "chapters": 25,
-      "pages": 107
-    },
-    "validation": "PDF bounds, headings, links, previous-chapter preservation and rendered visual review passed. 12 edge/manual tests passed. Both live PDF downloads byte-identical to final files. 245 nonmanual engine/archive assets preserved.",
-    "source": "Existing publication from the CTF/manual update; preserved by the field-guide release."
-  }
+  "appSha256": "7c323794d78867b69e771fbf8836c7c1f9efe9983cf87663c59b677f5d259083"
 }

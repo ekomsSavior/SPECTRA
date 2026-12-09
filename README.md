@@ -68,6 +68,12 @@ These environments model selected OS/API behavior. They do not supply a complete
 
 For managed-client research, SPECTRA also generates **downloadable .NET harnesses** from selected methods/classes, with explicit constructor/setup recipes and arguments. The generated runner runs in the analyst's own environment, outside the browser, and needs the target's runtime and dependencies. Modern .NET has benign execution tests; the .NET Framework template is compile-tested, with Windows execution validation still outstanding.
 
+### Inspect a Windows crash snapshot
+
+**Crash inspector** opens read-only minidumps locally: exception details, captured x86/x64/ARM64 registers, threads, modules and exact-address memory views. Add a native PDB only after its **GUID and age match** the recorded module. Search symbols, follow addresses, and apply supported structure/union layouts to captured memory. Missing and conflicting bytes remain explicit.
+
+Frame zero comes from the captured context; later stack entries are labeled frame-pointer candidates. Full unwind-metadata walking, kernel dumps, source/locals, live Windows attachment and automatic symbol-server fetching are not included. Snapshot state is separate from the emulator and current executable; export its hash-bearing inspection report before closing. A benign demo walks through symbol matching and typed memory. [Workflow, coverage and budgets](docs/CRASH-INSPECTION.md).
+
 ### Preserve, compare, and share evidence
 
 **Notebook and the Investigation library** preserve notes, annotations, settings, recovered layers, decompiled output, and experiments. Keep named investigations and revisions locally, or export portable projects. Autosave is optional; export work you need to keep because browser storage can be cleared or evicted.
@@ -76,7 +82,7 @@ For managed-client research, SPECTRA also generates **downloadable .NET harnesse
 
 **Selective evidence bundles** let you choose findings, samples, recovered files, dependencies, analysis, experiments, traces, and lesson progress separately. Review a prepared inventory with per-file sizes and SHA-256 hashes before exporting. ZIP writing is incremental, with cancellation and incomplete-file checks. Choosing categories is not automatic redaction of their contents.
 
-**Binary diff** compares strings, imports, and decoded functions between builds. Inspect matched functions in paired assembly or decompile either side. Exact byte matches stay distinct from uncertain symbol/shape matches; a match alone does not prove equivalent behavior.
+**Binary diff** compares raw bytes, strings, imports, and decoded functions between builds. Raw byte comparison covers every absolute file offset, pages through differences and distinguishes changed bytes from bytes beyond either file’s end. It does not align insertions or moved data. Inspect matched functions in paired assembly or decompile either side. Exact byte matches stay distinct from uncertain symbol/shape matches; a match alone does not prove equivalent behavior.
 
 The [evidence workflow reference](docs/EVIDENCE-WORKFLOWS.md), [recording contracts](docs/RECORDINGS.md), and [project formats](docs/FORMATS.md) document what is retained, how restoration works, and where the limits are.
 
@@ -87,7 +93,7 @@ Two free field manuals lead the [Training ground](https://spectra.churchofmalwar
 
 **Training ground** includes benign native, Windows, Linux, Android, decoder, and hardware exercises with source, fixtures, hints, walkthroughs, and resumable evidence checklists. Each route ties progress to the exact exercise and distinguishes newly observed evidence from imported history.
 
-The built-in **24-chapter field guide** covers the workbench's sections, controls, workflows, FAQs, and terminology, with dedicated chapters for Android, routine history, recordings, mapping, evidence bundles and the live CTF collection. Read it in place, download the standalone book, or print it to PDF. It also ships in the offline release.
+The built-in **25-chapter field guide** covers the workbench's sections, controls, workflows, FAQs, and terminology, with dedicated chapters for Android, routine history, recordings, mapping, evidence bundles, crash inspection and the live CTF collection. Read it in place, download the standalone book, or print it to PDF. It also ships in the offline release.
 
 The interface supports narrow layouts, touch navigation, and keyboard controls. Larger engines and recordings still need memory; a small screen does not mean a small workload. The Church reports successful iPad and phone testing. Detailed device/OS records, VoiceOver coverage, and measured total-memory validation remain separate follow-ups. See the [device test route](docs/SAFARI-ACCEPTANCE.md) and [performance budgets](docs/PERFORMANCE.md).
 
@@ -104,6 +110,8 @@ python3 scripts/serve.py --port 4173
 ```
 
 Open [localhost:4173](http://127.0.0.1:4173/). Keep the **whole `dist` directory**, including its versioned `engines` directory. A saved HTML file alone does not contain the analysis engines. Runtime assets are served locally without a CDN or analysis API, and the supplied server applies the production content security policy.
+
+For HTML-only changes, `node build.mjs --html-only` rebuilds the workbench and standalone field guide while preserving engine assets and downloadable archives.
 
 To assemble a complete offline ZIP:
 
@@ -139,9 +147,3 @@ SPECTRA_DOTNET=/path/to/dotnet node tests/harness.test.mjs
 SPECTRA builds on Ghidra/Pyre, ILSpy, dex2jar, Vineflower, TeaVM, Capstone, Unicorn, Detect It Easy, and the work of their contributors. Original Church code and lessons are **MIT licensed**. Third-party components retain their own licenses; the combined debugger distribution includes GPL-2.0 Unicorn and matching source. See [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), and the distribution's third-party notices for scope and attribution.
 
 **Church of Malware — Hackers helping hackers.**
-
-### Raw byte comparison (November 4, 2026)
-
-Binary diff compares every absolute file offset independently of code decoding and function matching. The Raw byte comparison table shows before/after hexadecimal values and modified, added, or removed bytes. It pages through all differences, 64 rows at a time, with an offset seek control. Added/removed bytes are beyond the other file’s end; this is positional comparison, not insertion/deletion alignment. File sizes remain capped at 32 MiB each and all processing stays in the browser. JSON exports contain full counts plus the first 4,096 differing offsets, with an explicit omitted count.
-
-For an HTML-only change, `node build.mjs --html-only` rebuilds the workbench and standalone field guide while preserving existing engine assets, archive manifests, and downloadable releases.

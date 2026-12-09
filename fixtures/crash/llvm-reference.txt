@@ -1,0 +1,65 @@
+
+
+                          Summary                           
+============================================================
+  Block Size: 4096
+  Number of blocks: 18
+  Number of streams: 15
+  Signature: 3303416868
+  Age: 1
+  GUID: {C4E62424-A1B7-DD00-4C4C-44205044422E}
+  Features: 0x1
+  Has Debug Info: true
+  Has Types: true
+  Has IDs: true
+  Has Globals: true
+  Has Publics: true
+  Is incrementally linked: false
+  Has conflicting types: false
+  Is stripped: false
+
+
+                     Types (TPI Stream)                     
+============================================================
+  Showing 12 records
+  0x1000 | LF_STRUCTURE [size = 32] `Packet`
+           vtable: <no type>, base list: <no type>, field list: <no type>
+           options: forward ref (-> 0x1008), sizeof 0
+  0x1001 | LF_MODIFIER [size = 12]
+           referent = 0x1000, modifiers = const
+  0x1002 | LF_POINTER [size = 12]
+           referent = 0x1001, mode = pointer, opts = None, kind = ptr64
+  0x1003 | LF_ARGLIST [size = 12]
+           0x1002: `const Packet*`
+  0x1004 | LF_PROCEDURE [size = 16]
+           return type = 0x0074 (int), # args = 1, param list = 0x1003
+           calling conv = cdecl, options = None
+  0x1005 | LF_MODIFIER [size = 12]
+           referent = 0x0070 (char), modifiers = const
+  0x1006 | LF_POINTER [size = 12]
+           referent = 0x1005, mode = pointer, opts = None, kind = ptr64
+  0x1007 | LF_FIELDLIST [size = 64]
+           - LF_MEMBER [name = `length`, Type = 0x0075 (unsigned), offset = 0, attrs = public]
+           - LF_MEMBER [name = `status`, Type = 0x0075 (unsigned), offset = 4, attrs = public]
+           - LF_MEMBER [name = `payload`, Type = 0x1006, offset = 8, attrs = public]
+  0x1008 | LF_STRUCTURE [size = 32] `Packet`
+           vtable: <no type>, base list: <no type>, field list: 0x1007
+           options: , sizeof 16
+  0x1009 | LF_ARGLIST [size = 8]
+  0x100A | LF_PROCEDURE [size = 16]
+           return type = 0x0003 (void), # args = 0, param list = 0x1009
+           calling conv = cdecl, options = None
+  0x100B | LF_MODIFIER [size = 12]
+           referent = 0x1000, modifiers = volatile
+
+                       Public Symbols                       
+============================================================
+  Records
+      60 | S_PUB32 [size = 32] `inspect_packet`
+           flags = function, addr = 0001:0000
+      92 | S_PUB32 [size = 24] `packet`
+           flags = none, addr = 0003:0000
+      40 | S_PUB32 [size = 20] `entry`
+           flags = function, addr = 0001:0032
+       0 | S_PUB32 [size = 40] `??_C@_03LMGOANBG@LAB?$AA@`
+           flags = none, addr = 0002:0000

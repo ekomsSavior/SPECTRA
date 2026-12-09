@@ -1,6 +1,6 @@
 # SPECTRA community RE roadmap
 
-Current baseline: v0.18 adds browser-local APK/DEX Java reconstruction, package evidence and a sixth resumable lesson. v0.17 routine history remains available for bounded x86/x64 bare routines. Process/hardware history, persistent timelines and replay acceleration remain open. The Church reported successful iPad and phone tests of v0.16 on 18 October 2026; Android reconstruction, VoiceOver and measured device-memory coverage need their own device checks. The beginner/intermediate books remain private.
+Current baseline: v0.19 adds read-only Windows minidump inspection, identity-matched native PDB symbols, bounded frame-pointer stack candidates and typed captured-memory views. v0.18 Android reconstruction and v0.17 routine history remain available. The beginner/intermediate books and field guide are published. Physical device results from older releases do not validate new crash-inspection memory use or assistive-technology behavior.
 
 ## Analysis foundations
 
@@ -65,3 +65,9 @@ APK and standard DEX 035/037–040 now have their own browser-local reconstructi
 The sixth resumable lesson connects package identity, manifest, a cross-DEX call, original method bytes, notes and an evidence inventory. Imported milestones remain historical; imported output alone cannot satisfy a newly observed step.
 
 Next Android work: precise source/DEX instruction relationships and smali views; APK signature verification; split-package and optional framework/dependency metadata; compact/complex resource coverage; newer and optimized DEX formats. Obfuscated, packed or runtime-loaded code needs separate recovery work. Android execution, ART emulation and installable-project reconstruction are not supplied. See docs/ANDROID.md.
+
+## Windows snapshot analysis — v0.19
+
+Implemented: independent read-only MDMP workspace; captured x86/x64/ARM64 contexts; exception/thread/module/capture inventories; exact unsigned 64-bit memory; missing/conflicting-byte markers; local MSF 7 PDB GUID/age matching with DBI/machine/section checks; public/data symbol search; basic structure/union/scalar/pointer views; candidate frame-pointer chains; hash-bearing JSON report; benign LLVM-PDB/synthetic-dump walkthrough; dedicated field-guide chapter. See docs/CRASH-INSPECTION.md for exact limits and validation.
+
+Still open, in order: real Windows-captured fixture corpus and metadata-based x64 stack unwinding; WOW64/ARM64 unwind coverage; richer PDB field/source/local-variable records; selective crash evidence persistence and typed bookmarks; lazy symbol loading and physical iPad/VoiceOver measurements. Symbol-server access should remain optional and show the exact request before sharing module identity. This release does not claim WinDbg parity or treat stack candidates as verified callers.

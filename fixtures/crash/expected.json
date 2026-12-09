@@ -1,0 +1,15 @@
+{
+  "architecture": "x64",
+  "thread": 42,
+  "moduleBase": "0x140000000",
+  "packet": "0x140003000",
+  "packetFields": {
+    "length": 4,
+    "status": 7,
+    "payload": "0x140002000"
+  },
+  "guidBytes": "2424e6c4b7a100dd4c4c44205044422e",
+  "age": 1,
+  "dumpSha256": "de1d41b7c3e5a2a940f67fc22dfe8452252a18d9be30633f4425ffb9c556cd28",
+  "pdbSha256": "a2bd2a4c6631985136e01fd2da7bf0249d9d8ac8d7bf08e716f78206cb09ff1f"
+}
