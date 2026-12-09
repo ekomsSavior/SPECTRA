@@ -1,7 +1,7 @@
 {
   "version": "0.19",
-  "status": "Implemented and tested locally; publication pending",
-  "generatedAt": "2026-12-09T20:24:38.383914+00:00",
+  "status": "Published; live browser verification passed",
+  "generatedAt": "2026-12-09T20:35:01.814049+00:00",
   "site": "https://spectra.churchofmalware.org/",
   "sourceRepository": "https://git.churchofmalware.org/ek0mssavi0r/SPECTRA",
   "githubRepository": "https://github.com/ekomsSavior/SPECTRA",
@@ -32,9 +32,25 @@
     "Large production PDBs beyond current input limits"
   ],
   "publication": {
-    "website": "Cloudflare authenticated; deploying tested release",
-    "github": "pending source sync",
-    "churchGit": "pending source sync"
+    "website": {
+      "status": "deployed",
+      "workerVersion": "190d4975-bb27-4a99-82a1-2611f6a279f9",
+      "liveChecks": [
+        "v0.19 crash route",
+        "demo dump and matching PDB",
+        "typed Packet fields 4 and 7 plus payload pointer",
+        "no browser console errors",
+        "25-chapter field guide with crash walkthrough"
+      ]
+    },
+    "github": {
+      "status": "source published",
+      "commit": "893644e"
+    },
+    "churchGit": {
+      "status": "source published",
+      "commit": "893644e"
+    }
   },
   "manualsPublished": true,
   "fieldGuideChapters": 25,
@@ -55,5 +71,6 @@
       "sha256": "add04d28e4e8ac02a9d4afe9258052d7500d9ebc3e98ff8827ce181a29b59ec6"
     }
   },
-  "appSha256": "7c323794d78867b69e771fbf8836c7c1f9efe9983cf87663c59b677f5d259083"
+  "appSha256": "7c323794d78867b69e771fbf8836c7c1f9efe9983cf87663c59b677f5d259083",
+  "sourceCommit": "893644e"
 }
