@@ -1,76 +1,67 @@
 {
-  "version": "0.19",
-  "status": "Published; live browser verification passed",
-  "generatedAt": "2026-12-09T20:35:01.814049+00:00",
+  "version": "0.20",
+  "status": "Release candidate; automated and local browser checks passed; publication pending",
+  "generatedAt": "2026-12-10T21:00:32.105709+00:00",
   "site": "https://spectra.churchofmalware.org/",
   "sourceRepository": "https://git.churchofmalware.org/ek0mssavi0r/SPECTRA",
   "githubRepository": "https://github.com/ekomsSavior/SPECTRA",
-  "baselineGitCommit": "63238da78f",
+  "baselineGitCommit": "2ffe6af9cceec8b1b6d2bddcef28448be9a86323",
   "engineAssetRoot": "/engines/v018/",
-  "checksPassed": 455,
+  "checksPassed": 521,
   "testGroups": {
-    "fullRunNodeTests": 422,
+    "nodeTests": 492,
     "managedWasm": 7,
     "managedDependencies": 8,
-    "harnessMetadata": 14,
-    "finalCrashRerun": 42,
-    "uniqueAdditionalCrashCases": 4
+    "harnessMetadata": 14
   },
   "browserQA": [
-    "Local minidump file picker and benign demo",
-    "PDB identity matching; symbol search and stack labels",
-    "Packet fields 4/7, pointer to LAB, typed-view clearing on navigation",
-    "Unavailable address produces 256 missing bytes",
-    "Downloaded JSON report inspected; correct hashes and no dump bytes",
-    "Close/reopen clears symbols",
-    "390 px viewport: document and scroll widths 375 px; tables scroll internally"
+    "Matching-image synthetic unwind demo: inspect_packet -> entry -> zero return",
+    "Captured-memory text search, same-identity/RVA snapshot comparison and typed C declaration handoff",
+    "Selected crash-case archive download/import restores notes, bookmark, images and symbols",
+    "Stack-to-code navigation, reviewed PDB names applied and visible in Disassembly",
+    "Portable routine-history export/import remains inert until explicit consent; every boundary verified; backward inspection succeeds",
+    "Process Monitor CSV import; exact PID 42 excludes 142; exported query reload restores result",
+    "Read-only k command returns labeled stack evidence",
+    "390 px viewport: document/client width 375; no page overflow",
+    "No browser console errors"
   ],
   "pendingAcceptance": [
-    "Broader real Windows dump corpus and metadata-based unwinding",
-    "Physical iPad/iPhone/Android memory and export measurements",
-    "VoiceOver/assistive-technology acceptance",
-    "Large production PDBs beyond current input limits"
+    "Broader real Windows x64 captured stacks for experimental metadata unwinding",
+    "Physical iPad/iPhone/Android total memory/export measurements and VoiceOver",
+    "WOW64/ARM64 unwind, source/optimized-local records and large paged PDBs"
   ],
   "publication": {
     "website": {
-      "status": "deployed",
-      "workerVersion": "190d4975-bb27-4a99-82a1-2611f6a279f9",
-      "liveChecks": [
-        "v0.19 crash route",
-        "demo dump and matching PDB",
-        "typed Packet fields 4 and 7 plus payload pointer",
-        "no browser console errors",
-        "25-chapter field guide with crash walkthrough"
-      ]
+      "status": "pending"
     },
     "github": {
-      "status": "source published",
-      "commit": "893644e"
+      "status": "pending"
     },
     "churchGit": {
-      "status": "source published",
-      "commit": "893644e"
+      "status": "pending"
     }
   },
   "manualsPublished": true,
   "fieldGuideChapters": 25,
   "fixtureProvenance": {
-    "teaching": "Synthetic Windows x64 dump; real LLVM-generated native PDB",
-    "independent": "LLVM 19.1.1 LLDB fizzbuzz_no_heap.dmp (Windows x86), unchanged",
-    "targetCodeExecuted": false
+    "teaching": "Constructed x64 dump consistent with compiler-generated PE/PDB; nested types compiled with LLVM 19; hand-authored benign CSV",
+    "independent": "Existing unchanged LLVM 19.1.1 LLDB Windows x86 minidump regression",
+    "nativeTargetCodeExecuted": false,
+    "cpuEmulatorValidation": "Benign x86/x64 routine histories only"
   },
-  "deploymentDryRun": "passed; existing challenge and per-IP rate-limit bindings retained",
-  "edgeTestsPassed": 9,
+  "ctfWorkerChanged": false,
   "packages": {
     "source": {
-      "bytes": 51132558,
-      "sha256": "2953c69d16bbfc3998d1a81bd617bd3a916c1491759fc128ae98dbf9ba47d3e9"
+      "bytes": 51184334,
+      "sha256": "947e1a8bc3440345671df47d6a3f56623614602b0ddcdede47ccccc8ed5582a6"
     },
     "offline": {
-      "bytes": 89532550,
-      "sha256": "add04d28e4e8ac02a9d4afe9258052d7500d9ebc3e98ff8827ce181a29b59ec6"
+      "bytes": 89610360,
+      "sha256": "4c25607171bf1d53ba8afea7dbe9b91971d2bd094017a19c8f9546e4e6bd079a"
     }
   },
-  "appSha256": "7c323794d78867b69e771fbf8836c7c1f9efe9983cf87663c59b677f5d259083",
-  "sourceCommit": "893644e"
+  "appSha256": "a107f68c090c3c6a58c3100563acc69c39e67056cd291690c576cb62d7cb439d",
+  "deploymentDryRun": "passed; existing challenge and all five rate-limit bindings retained",
+  "edgeTestsPassed": 9,
+  "downloadTestsPassed": 3
 }

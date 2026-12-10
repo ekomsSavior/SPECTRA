@@ -2,6 +2,7 @@
 'use strict';
 const Depth=root.SpectraAnalysis||(typeof require==='function'?require('./analysis.js'):null),Knowledge=root.SpectraKnowledge||(typeof require==='function'?require('./knowledge.js'):null);
 const Evidence=root.SpectraEvidence||(typeof require==='function'?require('./evidence.js'):null),Lessons=root.SpectraLessons||(typeof require==='function'?require('./lessons.js'):null);
+const CrashCase=root.SpectraCrashCase||(typeof require==='function'?require('./crash-case.js'):null);
 const Stream=root.SpectraStream||(typeof require==='function'?require('./stream.js'):null);
 const SCHEMA='spectra-project-v2',HASH=/^[0-9a-f]{64}$/;
 function object(o){return o&&typeof o==='object'&&!Array.isArray(o);}
@@ -21,6 +22,7 @@ function metadata(m){
  if(m.recordingFiles!==undefined){if(!Array.isArray(m.recordingFiles)||m.recordingFiles.length>2)throw Error('Recording slot cap: two.');for(const r of m.recordingFiles)if(!r||!/^recordings\/[01]\.ndjson$/.test(r.path)||!HASH.test(r.sha256)||typeof r.name!=='string'||r.name.length>240)throw Error('Invalid recording metadata.');}
  if(m.lessonProgress)Lessons.validate(m.lessonProgress,m.sha256);
  for(const k of ['provenance','mappingRecord'])if(m[k])Evidence.bounded(m[k],512*1024);
+ if(m.crashEvidence)m.crashEvidence=CrashCase.validate(m.crashEvidence);
  m.annotations=annotations(m.annotations||[]);
  const knowledge=m.analysisKnowledge||{};if(!object(knowledge)||!Number.isSafeInteger(knowledge.revision??0)||(knowledge.revision??0)<0)throw Error('Invalid analysis knowledge.');m.analysisKnowledge={hints:Depth.validateHints(knowledge.hints),signatures:Knowledge.signatures(knowledge.signatures||[]),structures:Knowledge.structures(knowledge.structures||[]),revision:knowledge.revision||0};
  if(m.nativeAssumptions){if(!Array.isArray(m.nativeAssumptions)||m.nativeAssumptions.length>10000)throw Error('Invalid native type assumptions.');for(const pair of m.nativeAssumptions){if(!Array.isArray(pair)||pair.length!==2||!object(pair[1]))throw Error('Invalid native type assumption.');text(pair[0],200);text(pair[1].declaration,4096);text(pair[1].type,16384);}}

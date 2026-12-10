@@ -14,6 +14,14 @@ onmessage=async event=>{
    session=SpectraLab.create(uc,cs,bytes,m.meta,m.options);memoryAddress=SpectraDebug.SCRATCH;publish('state',{memoryAddress});return;
   }
   if(!session)throw Error('Initialize a session first.');
+  if(m.action==='historyExport'){if(!history)throw Error('Start a history first.');publish('historyFile',{historyFile:SpectraHistoryFile.capture(history,source.sha256,source.options)});return;}
+  if(m.action==='historyVerify'){
+   if(recorder)throw Error('Stop recording before verifying a routine history.');
+   const token=++runToken;running=true;let candidate=null,lastPost=0;
+   try{candidate=await SpectraHistoryFile.verify(m.document,{sha256:source.sha256,options:source.options},()=>SpectraLab.create(source.uc,source.cs,source.bytes,source.meta,source.options),async n=>{if(token!==runToken)throw Error('History verification cancelled.');if(performance.now()-lastPost>200){publish('progress',{historyProgress:n});lastPost=performance.now();}await new Promise(r=>setTimeout(r,0));});
+    if(token!==runToken)throw Error('History verification cancelled.');history?.close();session.close();session=candidate.session;history=candidate.history;candidate=null;running=false;publish('state',{historyNotice:'Every imported boundary verified against this sample and emulator. The reconstructed timeline is ready.'});
+   }finally{candidate?.history.close();candidate?.session.close();if(token===runToken)running=false;}return;
+  }
   if(m.action==='historyStart'){
    if(history)throw Error('Discard the current history before starting another.');if(recorder)throw Error('Stop Persistent recording before starting history.');
    const token=++runToken;running=true;const options=JSON.parse(JSON.stringify(source.options)),factory=()=>SpectraLab.create(source.uc,source.cs,source.bytes,source.meta,options);

@@ -1,0 +1,3 @@
+"Time of Day","Process Name","PID","Operation","Path","Result","Detail","TID"
+"12:00:00.001","demo.exe","42","CreateFile","C:\Lab\example.txt","SUCCESS","Desired Access: Read Data","7"
+"12:00:00.002","other.exe","142","ReadFile","C:\Lab\example.txt","END OF FILE","Offset: 0, Length: 16","9"

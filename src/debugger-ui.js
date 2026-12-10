@@ -21,7 +21,7 @@ function sendDebug(action,extra={}){
  if(action==='pause'&&debugState.projectCheckpoint){debugState.projectCheckpoint.reject(Error('Workspace save cancelled while capturing the checkpoint.'));debugState.projectCheckpoint=null;}
  if(!debugState.worker||debugState.busy&&action!=='pause')return toast('Initialize a session and pause it before making changes.');
  if(['step','run','over','out','register','patch','restore','historySeek','historyReverse','historyLive','historyDiscard'].includes(action))debugState.resumable=null;
- debugState.busy=true;debugState.message=action==='run'?'Running inside the emulator…':action==='pause'?'Pausing…':'Working on the session…';armDebuggerTimeout(action==='batch'?40000:['restore','historySeek','historyReverse','historyStart'].includes(action)?60000:action==='checkpoint'?20000:debugState.history?30000:8000);debugState.worker.postMessage({action,watchpoints:debugState.watchpoints,...extra});renderDebugger();
+ debugState.busy=true;debugState.message=action==='run'?'Running inside the emulator…':action==='pause'?'Pausing…':'Working on the session…';armDebuggerTimeout(action==='batch'?40000:['restore','historySeek','historyReverse','historyStart','historyVerify'].includes(action)?60000:action==='checkpoint'?20000:debugState.history?30000:8000);debugState.worker.postMessage({action,watchpoints:debugState.watchpoints,...extra});renderDebugger();
 }
 async function initializeDebugger(options=null){
  if(state.busy||!state.result)return toast('Let file inspection finish first.');
@@ -37,6 +37,7 @@ async function initializeDebugger(options=null){
    if(!debugState.busy)clearTimeout(debugState.timer);
    debugState.message=msg.error||msg.historyNotice||msg.snapshot?.reason||'Session ready.';
    if(msg.error&&!msg.snapshot)endDebugger('Could not initialize: '+msg.error);
+   if(msg.historyFile)download('spectra-routine-history.json',JSON.stringify(msg.historyFile));
    if(msg.capture)acceptDebugCapture(msg.capture);
    if(msg.batch){labState.batch=msg.batch;labState.selected=-1;debugState.message='Batch complete. Each case started from fresh recipe state; the interactive session is unchanged.';}
    if(msg.batchProgress)debugState.message='Batch: '+msg.batchProgress.index+' / '+msg.batchProgress.total+' cases finished · '+msg.batchProgress.steps+' steps in the current case.';
@@ -159,6 +160,8 @@ $('debug-load-base').addEventListener('change',selectLinuxStart);$('debug-linux-
 $('debug-load-base').addEventListener('input',selectLinuxStart);$('debug-start').addEventListener('input',renderDebugger);
 
 function renderHistory(ready){
+ $('history-file-export').disabled=!ready||!debugState.history||!!debugState.history.failed;
+ $('history-file-verify').disabled=!ready||!pendingRoutineHistory||!$('history-file-consent').checked;
  const h=debugState.history;$('history-mode').textContent=h?(h.historical?'HISTORICAL · READ ONLY':'LATEST STATE'):'Not capturing';
  $('history-start').disabled=!ready||!!h||!!debugState.recording||!!debugState.historyEligibility;
  for(const id of ['history-back','history-reverse'])$(id).disabled=!ready||!h||h.cursor===0||!!h.failed;
@@ -176,3 +179,9 @@ $('history-seek').onclick=()=>sendDebug('historySeek',{index:Number($('history-i
 $('history-live').onclick=()=>sendDebug('historyLive');
 $('history-reverse').onclick=()=>sendDebug('historyReverse',{breakpoints:[...debugState.breakpoints,...debugState.conditions]});
 $('history-discard').onclick=async()=>{if(confirm('Discard this timeline? The latest live experiment is kept. Historical points cannot be recovered from a trace file.'))sendDebug('historyDiscard');};
+
+var pendingRoutineHistory=null;
+$('history-file-export').onclick=()=>sendDebug('historyExport');
+$('history-file-input').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>4*1024*1024)throw Error('History input cap: 4 MiB.');pendingRoutineHistory=SpectraHistoryFile.validate(JSON.parse(await f.text()));$('history-file-consent').checked=false;$('history-file-status').textContent='Imported, unverified: '+(pendingRoutineHistory.boundaries.length-1)+' actions. Sample '+pendingRoutineHistory.sha256+'. Initialize matching routine settings, then explicitly verify. Import has not started execution.';}catch(error){pendingRoutineHistory=null;$('history-file-status').textContent=error.message;}renderDebugger();};
+$('history-file-consent').onchange=()=>renderDebugger();
+$('history-file-verify').onclick=()=>{if(pendingRoutineHistory&&$('history-file-consent').checked){$('history-file-consent').checked=false;sendDebug('historyVerify',{document:pendingRoutineHistory});}};

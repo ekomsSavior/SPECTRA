@@ -163,29 +163,29 @@ export const ARCHIVES={
     ]
   },
   "/debugger-source.zip": {
-    "name": "spectra-v0.19-source.zip",
-    "bytes": 51132558,
-    "sha256": "2953c69d16bbfc3998d1a81bd617bd3a916c1491759fc128ae98dbf9ba47d3e9",
+    "name": "spectra-v0.20-source.zip",
+    "bytes": 51184334,
+    "sha256": "947e1a8bc3440345671df47d6a3f56623614602b0ddcdede47ccccc8ed5582a6",
     "parts": [
       {
-        "path": "/engines/v018/downloads/source-part-00-fa5ab27cd3f5d5c5.bin",
+        "path": "/engines/v018/downloads/source-part-00-a8f004dfbc6eb6c0.bin",
         "bytes": 16777216,
-        "sha256": "fa5ab27cd3f5d5c52554bc67f273fb57626bf366b0b03650f0ab1baeb66737f2"
+        "sha256": "a8f004dfbc6eb6c0979b0f80048b075fe5c8b2a15bfaa79e8f9ad69c4e18092e"
       },
       {
-        "path": "/engines/v018/downloads/source-part-01-1590c797494807d7.bin",
+        "path": "/engines/v018/downloads/source-part-01-1a3224751a476c94.bin",
         "bytes": 16777216,
-        "sha256": "1590c797494807d78ad8b60f7f4191c20f27ca61058b24a9865511432fed6070"
+        "sha256": "1a3224751a476c9452c856afe95f8bbd0d380e4e83386cd96e12986e2f03ebbb"
       },
       {
-        "path": "/engines/v018/downloads/source-part-02-0e1e857c393631de.bin",
+        "path": "/engines/v018/downloads/source-part-02-a2e98b2cde9c9666.bin",
         "bytes": 16777216,
-        "sha256": "0e1e857c393631deb4e5ed793ba7ca024786ff0c5f29d471def2d12f452d4a77"
+        "sha256": "a2e98b2cde9c96669be893af0c919008b5c2e2a512b3d107ad0041e4e50c11f7"
       },
       {
-        "path": "/engines/v018/downloads/source-part-03-6155c4cf4dd0057b.bin",
-        "bytes": 800910,
-        "sha256": "6155c4cf4dd0057bba16977e4eafaba22603bf8935deca78c5278da6839b32d1"
+        "path": "/engines/v018/downloads/source-part-03-cf435e94a786bc44.bin",
+        "bytes": 852686,
+        "sha256": "cf435e94a786bc44676946fa5d21d364e858b3fa8a66889499da5c2a9f409897"
       }
     ]
   }

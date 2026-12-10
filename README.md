@@ -60,7 +60,7 @@ The **Unicorn WebAssembly debugger** keeps stepping, breakpoints, registers, mem
 - Supply data-only environment recipes, captured memory, API responses, virtual files, and supported ARM MMIO responses.
 - Compare bounded experiment batches, observed coverage, return values, and before/after buffers.
 - Save checkpoints and verify forward replay in a fresh emulator before restoring an experiment.
-- Start **routine history** for x86/x64 bare routines: step backward/forward through retained instruction attempts and edits, reverse-search breakpoints or memory accesses, and inspect verified historical registers and memory while preserving the latest live state. [Scope and walkthrough](docs/TIME-TRAVEL.md).
+- Start **routine history** for x86/x64 bare routines: step backward/forward through retained instruction attempts and edits, reverse-search breakpoints or memory accesses, and inspect verified historical registers and memory while preserving the latest live state. Export the retained timeline, then explicitly verify every imported boundary against the same sample, settings and emulator before restoring it. [Scope and walkthrough](docs/TIME-TRAVEL.md).
 
 Supported environments include a bounded **Windows x86/x64 PE model** with relocations, imports, TLS handling, and modeled APIs; **static Linux ELF** setups for x86, x64, ARM/Thumb, and AArch64; and bare integer-routine profiles for supported ARM, RISC-V, and MIPS modes. ARM/Thumb static PIE has a dedicated supported path.
 
@@ -72,13 +72,15 @@ For managed-client research, SPECTRA also generates **downloadable .NET harnesse
 
 **Crash inspector** opens read-only minidumps locally: exception details, captured x86/x64/ARM64 registers, threads, modules and exact-address memory views. Add a native PDB only after its **GUID and age match** the recorded module. Search symbols, follow addresses, and apply supported structure/union layouts to captured memory. Missing and conflicting bytes remain explicit.
 
-Frame zero comes from the captured context; later stack entries are labeled frame-pointer candidates. Full unwind-metadata walking, kernel dumps, source/locals, live Windows attachment and automatic symbol-server fetching are not included. Snapshot state is separate from the emulator and current executable; export its hash-bearing inspection report before closing. A benign demo walks through symbol matching and typed memory. [Workflow, coverage and budgets](docs/CRASH-INSPECTION.md).
+Attach an identity-matched PE to try the experimental **x64 metadata stack walk**, then follow a frame into disassembly. Stack rows name their evidence and stop on missing or unsupported state. Expand nested PDB layouts, prepare C declarations for Ghidra, and review symbol names before importing them as reversible analyst annotations. Search captured text, bytes or pointers; compare snapshots by matching module identity and RVA.
+
+Save typed-memory bookmarks and notes in a **portable crash case**, choosing dump, executable and PDB bytes separately. A matched executable project can retain the crash references and observations too. A small read-only command console supports familiar register, stack, module, memory and symbol queries. Kernel dumps, optimized locals, live Windows attachment and full WinDbg compatibility remain outside this workflow. [Coverage, demos and budgets](docs/CRASH-INSPECTION.md).
 
 ### Preserve, compare, and share evidence
 
 **Notebook and the Investigation library** preserve notes, annotations, settings, recovered layers, decompiled output, and experiments. Keep named investigations and revisions locally, or export portable projects. Autosave is optional; export work you need to keep because browser storage can be cleared or evicted.
 
-**Persistent recordings** retain ordered instruction observations, model events, edits, stops, and mapping changes within an explicit budget. Browse and search saved segments, compare runs with event alignment, and import/export checksummed NDJSON. Documented x64dbg and Chrome trace-event adapters bring external observations into the workbench. Imported evidence remains labeled unverified; trace import does not run a sample or create a replay checkpoint. Recordings are not time-travel debugging.
+**Persistent recordings** retain ordered instruction observations, model events, edits, stops, and mapping changes within an explicit budget. Browse and search saved segments, compare runs with event alignment, and import/export checksummed NDJSON. x64dbg, Chrome trace-event JSON and English-column Process Monitor CSV adapters bring external observations into the workbench. Filter recorded process/thread IDs, operations, paths and results; save reusable queries. CSV order and raw clock text remain intact, with absent stacks and process lifetimes explicitly unknown. Imported evidence remains labeled unverified; trace import does not run a sample or create a replay checkpoint. Recordings are not time-travel debugging.
 
 **Selective evidence bundles** let you choose findings, samples, recovered files, dependencies, analysis, experiments, traces, and lesson progress separately. Review a prepared inventory with per-file sizes and SHA-256 hashes before exporting. ZIP writing is incremental, with cancellation and incomplete-file checks. Choosing categories is not automatic redaction of their contents.
 

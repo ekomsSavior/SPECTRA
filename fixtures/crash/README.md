@@ -16,3 +16,8 @@ node tests/crash.test.cjs
 ```
 
 Compile and parse only; do not run the fixture. Compiler version, flags and paths can change the PDB GUID/hash and code addresses. Check the independent symbol/type output before accepting new expectations. The synthetic generator intentionally assumes this small fixture's layout; it is not a general PE loader or real crash-capture tool.
+
+
+`training.exe` is now included for identity and unwind-metadata inspection. `python3 fixtures/crash/make-unwind-demo.py` derives `unwind-training.dmp` from the pinned original fixture, with constructed stack values consistent with the compiler's unwind metadata. Expected frame PCs: 0x140001009 and 0x140001036, then a zero return. Neither snapshot is a Windows-captured x64 validation corpus.
+
+`nested-types.c` / `nested-types.pdb` exercise nested aggregates, arrays, unions, pointer alignment and forward definitions. Build with the same clang/lld commands above, substituting nested-types paths (the frame-pointer option is unnecessary). `nested-types-reference.txt` comes from `llvm-pdbutil dump -types`; Envelope is 48 bytes: Header at 0, Item[2] at 8, Choice at 40. The fixture was compiled and parsed, never executed.

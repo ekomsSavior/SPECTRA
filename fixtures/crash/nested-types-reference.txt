@@ -1,0 +1,56 @@
+
+
+                     Types (TPI Stream)                     
+============================================================
+  Showing 19 records
+  0x1000 | LF_ARGLIST [size = 8]
+  0x1001 | LF_PROCEDURE [size = 16]
+           return type = 0x0003 (void), # args = 0, param list = 0x1000
+           calling conv = cdecl, options = None
+  0x1002 | LF_STRUCTURE [size = 32] `Envelope`
+           vtable: <no type>, base list: <no type>, field list: <no type>
+           options: forward ref (-> 0x1008), sizeof 0
+  0x1003 | LF_STRUCTURE [size = 32] `Header`
+           vtable: <no type>, base list: <no type>, field list: <no type>
+           options: forward ref (-> 0x100A), sizeof 0
+  0x1004 | LF_STRUCTURE [size = 28] `Item`
+           vtable: <no type>, base list: <no type>, field list: <no type>
+           options: forward ref (-> 0x100E), sizeof 0
+  0x1005 | LF_ARRAY [size = 16]
+           size: 32, index type: 0x0023 (unsigned __int64), element type: 0x1004
+  0x1006 | LF_UNION [size = 24] `Choice`
+           field list: <no type>
+           options: forward ref (-> 0x1011), sizeof 0
+  0x1007 | LF_FIELDLIST [size = 60]
+           - LF_MEMBER [name = `header`, Type = 0x1003, offset = 0, attrs = public]
+           - LF_MEMBER [name = `items`, Type = 0x1005, offset = 8, attrs = public]
+           - LF_MEMBER [name = `choice`, Type = 0x1006, offset = 40, attrs = public]
+  0x1008 | LF_STRUCTURE [size = 32] `Envelope`
+           vtable: <no type>, base list: <no type>, field list: 0x1007
+           options: , sizeof 48
+  0x1009 | LF_FIELDLIST [size = 36]
+           - LF_MEMBER [name = `kind`, Type = 0x0021 (unsigned short), offset = 0, attrs = public]
+           - LF_MEMBER [name = `size`, Type = 0x0021 (unsigned short), offset = 2, attrs = public]
+  0x100A | LF_STRUCTURE [size = 32] `Header`
+           vtable: <no type>, base list: <no type>, field list: 0x1009
+           options: , sizeof 4
+  0x100B | LF_MODIFIER [size = 12]
+           referent = 0x0070 (char), modifiers = const
+  0x100C | LF_POINTER [size = 12]
+           referent = 0x100B, mode = pointer, opts = None, kind = ptr64
+  0x100D | LF_FIELDLIST [size = 36]
+           - LF_MEMBER [name = `value`, Type = 0x0075 (unsigned), offset = 0, attrs = public]
+           - LF_MEMBER [name = `label`, Type = 0x100C, offset = 8, attrs = public]
+  0x100E | LF_STRUCTURE [size = 28] `Item`
+           vtable: <no type>, base list: <no type>, field list: 0x100D
+           options: , sizeof 16
+  0x100F | LF_ARRAY [size = 16]
+           size: 8, index type: 0x0023 (unsigned __int64), element type: 0x0020 (unsigned char)
+  0x1010 | LF_FIELDLIST [size = 36]
+           - LF_MEMBER [name = `word`, Type = 0x0075 (unsigned), offset = 0, attrs = public]
+           - LF_MEMBER [name = `bytes`, Type = 0x100F, offset = 0, attrs = public]
+  0x1011 | LF_UNION [size = 24] `Choice`
+           field list: 0x1010
+           options: sealed, sizeof 8
+  0x1012 | LF_MODIFIER [size = 12]
+           referent = 0x0075 (unsigned), modifiers = volatile

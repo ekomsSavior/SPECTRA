@@ -1,6 +1,6 @@
 # SPECTRA community RE roadmap
 
-Current baseline: v0.19 adds read-only Windows minidump inspection, identity-matched native PDB symbols, bounded frame-pointer stack candidates and typed captured-memory views. v0.18 Android reconstruction and v0.17 routine history remain available. The beginner/intermediate books and field guide are published. Physical device results from older releases do not validate new crash-inspection memory use or assistive-technology behavior.
+Current release candidate: v0.20 expands read-only crash inspection with experimental x64 metadata unwind, matching-image links, portable crash cases, nested types, captured-memory search/comparison, Process Monitor CSV queries and verified portable routine histories. v0.18 Android reconstruction and v0.17 routine history remain available. The beginner/intermediate books and field guide are published. Physical device results from older releases do not validate new crash-inspection memory use or assistive-technology behavior.
 
 ## Analysis foundations
 
@@ -70,4 +70,21 @@ Next Android work: precise source/DEX instruction relationships and smali views;
 
 Implemented: independent read-only MDMP workspace; captured x86/x64/ARM64 contexts; exception/thread/module/capture inventories; exact unsigned 64-bit memory; missing/conflicting-byte markers; local MSF 7 PDB GUID/age matching with DBI/machine/section checks; public/data symbol search; basic structure/union/scalar/pointer views; candidate frame-pointer chains; hash-bearing JSON report; benign LLVM-PDB/synthetic-dump walkthrough; dedicated field-guide chapter. See docs/CRASH-INSPECTION.md for exact limits and validation.
 
-Still open, in order: real Windows-captured fixture corpus and metadata-based x64 stack unwinding; WOW64/ARM64 unwind coverage; richer PDB field/source/local-variable records; selective crash evidence persistence and typed bookmarks; lazy symbol loading and physical iPad/VoiceOver measurements. Symbol-server access should remain optional and show the exact request before sharing module identity. This release does not claim WinDbg parity or treat stack candidates as verified callers.
+The v0.20 section below records follow-up implementations and remaining acceptance; this section preserves the v0.19 baseline. Symbol-server access should remain optional and show the exact request before sharing module identity. This release does not claim WinDbg parity or treat stack candidates as verified callers.
+
+
+## Advanced investigation work (v0.20 candidate)
+
+Implemented locally: experimental x64 metadata unwind with exact image attachment and captured-byte consistency checks; crash-to-code navigation; reviewed PDB names with conservative undo; recursive PDB layouts and reviewed C-declaration handoff; captured-memory text/hex/pointer search; module-relative snapshot comparison; portable, explicitly selected crash cases and project references; bounded read-only commands; incremental Process Monitor CSV imports with reusable filters; exported routine histories with explicit per-boundary replay verification.
+
+Remaining acceptance and extensions, in order:
+
+1. Expand real Windows x64 capture validation before treating metadata unwinding as generally compatible. Then add supported WOW64/x86 unwind data and ARM64 unwind records, with independent expected stacks.
+2. Add source/line records, scoped/optimized locals, enum names, richer C++ layouts and a shared ABI-aware type graph. Current C handoff is an admitted subset, not universal PDB type import.
+3. Add documented ETL/PML event adapters, explicit process-lifetime keys and stack/module correlation when the capture supplies them. CSV does not justify reconstructing process trees from bare PIDs or inventing dates.
+4. Add versioned process/heap readers for captured data. Keep missing pages, OS-version assumptions and object confidence visible.
+5. Add bounded executable checkpoint caches for faster history seeks, then verify additional CPU/process profiles against their complete state. Current routine replay remains x86/x64 bare only.
+6. Add lazy/paged PDB reading and measure total memory on actual modest devices. Input limits do not establish browser-RAM usage. Physical iPad/VoiceOver validation of this new release remains pending.
+7. Expand static analysis with relocation-aware library signatures, broader dataflow/indirect-call resolution, and reversible structured type corrections.
+
+Keep native live/kernel capture, full Windows/device environments and automatic symbol-server access separate from the current browser-only analysis contract. No parity with WinDbg, Process Monitor capture or IDA is claimed.

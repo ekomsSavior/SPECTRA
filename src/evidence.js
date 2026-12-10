@@ -39,7 +39,7 @@ function selectProject(m,choice){
  const c=Object.fromEntries(CHOICES.map(k=>[k,choice[k]===true]));
  const out={schema:root.SpectraProject.SCHEMA,name:m.name,sha256:m.sha256,sampleSize:m.sampleSize,createdAt:m.createdAt,view:'notebook',caseNotes:'',bookmarks:[],notes:{},annotations:[],nativeAssumptions:[],analysisKnowledge:{hints:{edges:[],tables:[]},signatures:[],structures:[],revision:0},settings:{},layers:[],rows:[],hints:[],checkpoints:[],debugCurrent:null,labBatch:null,debugControls:{breakpoints:[],conditions:[],watchpoints:[]},harnessSelected:[],decompilation:null,detection:null,traceFiles:[],lessonProgress:null,provenance:null};
  const copy=keys=>keys.forEach(k=>{if(m[k]!==undefined)out[k]=structuredClone(m[k]);});
- if(c.findings)copy(['caseNotes','bookmarks','notes','annotations','provenance']);
+ if(c.findings)copy(['caseNotes','bookmarks','notes','annotations','provenance','crashEvidence']);
  if(c.recovered)copy(['rows','hints']);
  if(c.analysis)copy(['nativeAssumptions','analysisKnowledge','decompilation','detection','codeSetup','harnessSelected','mappingRecord']);
  if(c.experiments)copy(['checkpoints','debugCurrent','labBatch','debugControls']);
