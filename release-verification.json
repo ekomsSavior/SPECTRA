@@ -1,7 +1,7 @@
 {
   "version": "0.20",
-  "status": "Release candidate; automated and local browser checks passed; publication pending",
-  "generatedAt": "2026-12-10T21:00:32.105709+00:00",
+  "status": "Published website and GitHub; live browser verification and Church Git sync pending",
+  "generatedAt": "2026-12-10T21:05:42.767952+00:00",
   "site": "https://spectra.churchofmalware.org/",
   "sourceRepository": "https://git.churchofmalware.org/ek0mssavi0r/SPECTRA",
   "githubRepository": "https://github.com/ekomsSavior/SPECTRA",
@@ -32,13 +32,16 @@
   ],
   "publication": {
     "website": {
-      "status": "pending"
+      "status": "deployed",
+      "workerVersion": "5785e004-8c63-4404-b5ff-b5bc255433a7",
+      "liveChecks": []
     },
     "github": {
-      "status": "pending"
+      "status": "source published",
+      "commit": "365b05b"
     },
     "churchGit": {
-      "status": "pending"
+      "status": "awaiting sign-in and temporary token approval"
     }
   },
   "manualsPublished": true,
@@ -63,5 +66,6 @@
   "appSha256": "a107f68c090c3c6a58c3100563acc69c39e67056cd291690c576cb62d7cb439d",
   "deploymentDryRun": "passed; existing challenge and all five rate-limit bindings retained",
   "edgeTestsPassed": 9,
-  "downloadTestsPassed": 3
+  "downloadTestsPassed": 3,
+  "sourceCommit": "365b05b"
 }
