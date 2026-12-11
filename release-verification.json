@@ -1,7 +1,7 @@
 {
   "version": "0.20",
-  "status": "Published website and GitHub; live browser verification and Church Git sync pending",
-  "generatedAt": "2026-12-10T21:05:42.767952+00:00",
+  "status": "Published website and GitHub; live browser checks passed; Church Git deferred at user request",
+  "generatedAt": "2026-12-11T00:56:58.958574+00:00",
   "site": "https://spectra.churchofmalware.org/",
   "sourceRepository": "https://git.churchofmalware.org/ek0mssavi0r/SPECTRA",
   "githubRepository": "https://github.com/ekomsSavior/SPECTRA",
@@ -23,7 +23,7 @@
     "Process Monitor CSV import; exact PID 42 excludes 142; exported query reload restores result",
     "Read-only k command returns labeled stack evidence",
     "390 px viewport: document/client width 375; no page overflow",
-    "No browser console errors"
+    "No application console errors during local browser checks"
   ],
   "pendingAcceptance": [
     "Broader real Windows x64 captured stacks for experimental metadata unwinding",
@@ -32,16 +32,30 @@
   ],
   "publication": {
     "website": {
-      "status": "deployed",
+      "status": "deployed and live browser verified",
       "workerVersion": "5785e004-8c63-4404-b5ff-b5bc255433a7",
-      "liveChecks": []
+      "liveChecks": [
+        "Challenge-gated page loaded after automatic Cloudflare verification; existing protections retained",
+        "Synthetic x64 unwind demo with matching PE/PDB: inspect_packet -> entry -> zero return",
+        "Captured Packet fields and reviewed C declaration: length 4, status 7, payload 0x140002000",
+        "Captured-memory UTF-8 LAB search: one match at 0x140002000, dump offset 0x21f8",
+        "Portable routine history import stayed inert until explicit consent; every boundary verified; backward inspection reached boundary 1/2",
+        "Benign Process Monitor CSV imported as unverified external observations; exact PID 42 filter excluded PID 142",
+        "Training ground links to the published 25-chapter SPECTRA 0.20 field guide; standalone guide content opened successfully"
+      ],
+      "verificationNotes": [
+        "Initial demo request was challenged after clearance expiry; reloading the main page restored access without changing protections",
+        "Cloudflare challenge-script console diagnostics observed; no SPECTRA application console error observed in checked workflows",
+        "Automated field-guide download event timed out; standalone hosted guide viewing verified instead"
+      ]
     },
     "github": {
       "status": "source published",
       "commit": "365b05b"
     },
     "churchGit": {
-      "status": "awaiting sign-in and temporary token approval"
+      "status": "deferred at user request; sign-in required",
+      "temporaryTokenCreated": false
     }
   },
   "manualsPublished": true,
