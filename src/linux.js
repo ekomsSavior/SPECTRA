@@ -143,7 +143,7 @@ class Environment{
  path(at){let text='';for(let i=0;i<4096;i++){const b=this.lab.read(at+i,1)[0];if(!b){check(text.startsWith('/')&&!text.split('/').some(x=>x==='..'),'Only absolute virtual paths without .. are supported.');return text;}text+=String.fromCharCode(b);}throw Error('Virtual pathname exceeds 4096 bytes.');}
  snapshot(){return {tls:this.tls,clearTid:this.clearTid,output:this.output,closedOutput:this.closedOutput,stdoutHex:root.SpectraLab.hexBytes(this.stdout),stderrHex:root.SpectraLab.hexBytes(this.stderr),outputHex:root.SpectraLab.hexBytes(this.outputBytes),exitCode:this.exitCode,brk:this.brk,brkEnd:this.brkEnd,nextFd:this.nextFd,heap:this.heap,allocations:this.allocations,files:[...this.files].map(([path,f])=>({path,hex:root.SpectraLab.hexBytes(f.bytes)})),fds:[...this.fds].map(([fd,h])=>({fd,path:h.file.path,position:h.position,flags:h.flags})),stdin:root.SpectraLab.hexBytes(this.fds.get(0)?.file.bytes||[])};}
  syscall(i){
-  const s=this.s,abi=ABI[s.mode],number=Number(s.readReg(abi.number)),call=(['arm','thumb'].includes(s.mode)?({983045:'set_tls',983046:'get_tls',256:'set_tid_address',403:'clock_gettime64'})[number]:null)||CALLS[abi.calls.indexOf(number)],a=abi.args.map(n=>s.readReg(n)),n=a.map(x=>Number(BigInt.asIntN(abi.word*8,x))),id=(x,y)=>call===CALLS[ABI.x64.calls.indexOf(x)];let result=0n,detail='';
+  const s=this.s,abi=ABI[s.mode],number=Number(s.readReg(abi.number)),call=(['arm','thumb'].includes(s.mode)?({983045:'set_tls',983046:'get_tls',256:'set_tid_address',403:'clock_gettime64'})[number]:null)||CALLS[abi.calls.indexOf(number)],a=abi.args.map(n=>s.readReg(n)),n=a.map(x=>Number(BigInt.asIntN(abi.word*8,x))),id=(x,y)=>call===CALLS[ABI.x64.calls.indexOf(x)];let result=0n,detail='',eventPath='';
   try{
   if(['arm','thumb','aarch64'].includes(s.mode))check(/^#?(?:0x)?0$/.test(i.operands.trim()),'Only svc #0 is modeled; ARM OABI calls are unsupported.');
   const count=k=>{check(Number.isSafeInteger(n[k])&&n[k]>=0&&n[k]<=65536,'Syscall byte count cap: 65,536.');return n[k];},err=e=>{result=BigInt(-e);};
@@ -161,7 +161,7 @@ class Environment{
     else{const length=Math.max(h.file.bytes.length,h.position+b.length);check(length<=65536,'Virtual file limit: 64 KiB.');check([...this.files.values()].reduce((v,f)=>v+f.bytes.length,0)-h.file.bytes.length+length<=524288,'Virtual filesystem cap: 512 KiB.');const out=new Uint8Array(length);out.set(h.file.bytes);out.set(b,h.position);h.file.bytes=out;h.position+=b.length;result=BigInt(b.length);detail=h.file.path;}
    }
   }else if(call==='open'||call==='openat'){
-   const old=call==='open',index=old?0:1,path=this.path(n[index]),flags=n[index+1];check(old||n[0]===-100,'openat supports AT_FDCWD only.');const largeFile=['arm','thumb'].includes(s.mode)?0x20000:0;check(Number.isInteger(flags)&&flags>=0&&flags<=0x7fffffff&&!(flags&~(3|64|512|524288|largeFile))&&(flags&3)!==3,'Unsupported open flags.');
+   const old=call==='open',index=old?0:1,path=this.path(n[index]),flags=n[index+1];eventPath=path;check(old||n[0]===-100,'openat supports AT_FDCWD only.');const largeFile=['arm','thumb'].includes(s.mode)?0x20000:0;check(Number.isInteger(flags)&&flags>=0&&flags<=0x7fffffff&&!(flags&~(3|64|512|524288|largeFile))&&(flags&3)!==3,'Unsupported open flags.');
    let file=this.files.get(path);if(!file&&!(flags&64))err(2);else{check(this.files.size<64||file,'Virtual file count limit.');check(this.fds.size<64,'Virtual descriptor limit.');check(!(flags&512)||(flags&3)!==0,'Read-only truncation unsupported.');if(!file){file={path,bytes:new Uint8Array()};this.files.set(path,file);}if(flags&512){check((flags&3)!==0,'Read-only truncation unsupported.');file.bytes=new Uint8Array();}check(this.fds.size<64,'Virtual descriptor limit.');const fd=this.nextFd++;this.fds.set(fd,{file,flags:flags&3,position:0});result=BigInt(fd);detail=path;}
   }else if(id(3,57)){if([1,2].includes(n[0])&&!this.closedOutput.includes(n[0]))this.closedOutput.push(n[0]);else if(!this.fds.delete(n[0]))err(9);}
   else if(id(8,62)){const h=this.fds.get(n[0]);if(!h)err(9);else{check([0,1,2].includes(n[2])&&Number.isSafeInteger(n[1]),'Unsupported lseek.');const at=(n[2]===0?0:n[2]===1?h.position:h.file.bytes.length)+n[1];if(at<0||at>65536)err(22);else{h.position=at;result=BigInt(at);}}}
@@ -178,8 +178,8 @@ class Environment{
   else if(['getuid','getgid','geteuid','getegid'].includes(call)||abi.word===4&&[24,47,49,50].includes(number))result=1000n;
   else if(call==='uname'){const b=new Uint8Array(390);['Linux','spectra','6.12.0-model','#1 SPECTRA modeled userspace',abi.machine,'(none)'].forEach((t,k)=>b.set(new TextEncoder().encode(t).slice(0,64),k*65));this.lab.write(n[0],b,'linux-uname');detail='Synthetic identity; no kernel is booted.';}
   else if(call==='getcwd'){if(n[1]<2)err(34);else{this.lab.write(n[0],Uint8Array.of(47,0),'linux-getcwd');result=2n;detail='Virtual current directory /';}}
-  else if(call==='access'){const path=this.path(n[0]);check(n[1]>=0&&!(n[1]&~7),'Invalid access mode.');if(!this.files.has(path))err(2);else if(n[1]&1)err(13);detail=path+' (virtual regular data file)';}
-  else if(call==='readlink'){const path=this.path(n[0]);if(!this.files.has(path))err(2);else err(22);detail='Virtual files are regular files, not symbolic links.';}
+  else if(call==='access'){const path=this.path(n[0]);eventPath=path;check(n[1]>=0&&!(n[1]&~7),'Invalid access mode.');if(!this.files.has(path))err(2);else if(n[1]&1)err(13);detail=path+' (virtual regular data file)';}
+  else if(call==='readlink'){const path=this.path(n[0]);eventPath=path;if(!this.files.has(path))err(2);else err(22);detail='Virtual files are regular files, not symbolic links.';}
   else if(call==='readv'||call==='writev'){
    check(n[2]>=0&&n[2]<=64,'Vector I/O limit: 64 entries.');const vec=[];let total=0;for(let k=0;k<n[2];k++){const at=n[1]+k*abi.word*2,address=Number(this.lab.ptr(at,abi.word)),size=Number(this.lab.ptr(at+abi.word,abi.word));check(Number.isSafeInteger(address)&&Number.isSafeInteger(size)&&size>=0&&(total+=size)<=65536,'Vector I/O cap: 65,536 bytes.');vec.push({address,size});}
    const h=this.fds.get(n[0]),std=[1,2].includes(n[0]);if(call==='readv'){
@@ -193,9 +193,9 @@ class Environment{
   else throw Error('No Linux model for syscall '+number+'. No result was supplied.');
   if(s.mode==='x64'){s.writeReg('RCX',BigInt(i.address+i.size));s.writeReg('R11',s.readReg('EFLAGS'));}
   s.writeReg(abi.result,BigInt.asUintN(abi.word*8,result));s.writeReg(s.ip,BigInt(i.address+i.size));
-  this.lab.event('linux-syscall',{number,name:call||'identity32',arguments:a.map(String),result:result.toString(),detail,behavior:'modeled; virtual I/O only'});
+  this.lab.event('linux-syscall',{number,name:call||'identity32',arguments:a.map(String),result:result.toString(),detail,path:eventPath||(detail.startsWith('/')?detail:''),outcome:result<0n?'failure':'completed',address:i.address,behavior:'modeled; virtual I/O only'});
   if(this.exitCode!==null)s.halt('exited','Modeled Linux process exited with status '+this.exitCode+'.');
-  }catch(e){this.lab.event('linux-syscall-unsupported',{number,name:call||'unknown',arguments:a.map(String),address:i.address,reason:e.message});throw Error((call?call+' (syscall '+number+'): ':'')+e.message);}
+  }catch(e){this.lab.event('linux-syscall-unsupported',{number,name:call||'unknown',arguments:a.map(String),address:i.address,path:eventPath,outcome:'unsupported',reason:e.message});throw Error((call?call+' (syscall '+number+'): ':'')+e.message);}
  }
 }
 function demo(mode='x64'){

@@ -44,3 +44,18 @@ $('event-demo').onclick=async()=>{try{const m=await SpectraProcessEvents.procmon
 let pendingEventPlan=null;
 $('event-plan-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';pendingEventPlan=null;$('event-plan-consent').checked=false;$('event-plan-apply').disabled=true;try{if(!f)return;if(f.size>512*1024)throw Error('Experiment plan cap: 512 KiB.');pendingEventPlan=SpectraProcessEvents.experimentPlan(JSON.parse(await f.text()));$('event-plan-review').textContent=JSON.stringify(pendingEventPlan,null,2);$('event-plan-apply').disabled=false;$('event-review-status').textContent='Plan opened as unverified data. Review the proposed setup; opening has not changed debugger fields.';}catch(err){$('event-plan-review').textContent='';$('event-review-status').textContent=err.message;}};
 $('event-plan-apply').onclick=()=>{try{if(!pendingEventPlan||!$('event-plan-consent').checked)throw Error('Open and review a plan, then check its consent box.');if(debugState.active||debugState.busy)throw Error('End the current debugger session before applying a plan.');const address=SpectraProcessEvents.linkedAddress(pendingEventPlan.analyst,state.hash);for(const [key,v]of Object.entries(pendingEventPlan.debuggerSetup)){const el=$(key);if(!SAVED_FIELDS.includes(key)||!el)throw Error('Unsupported setup field: '+key);if(el.type==='checkbox'?typeof v!=='boolean':typeof v!=='string')throw Error('Invalid setup field type: '+key);if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))throw Error('Unsupported setup choice: '+key);}setSettings(pendingEventPlan.debuggerSetup);$('debug-start').value=hex(address);$('event-plan-consent').checked=false;renderDebugger();scheduleWorkspace();$('event-review-status').textContent='Reviewed configuration applied. Check preflight, arguments and buffers before initializing. No sample instructions have run.';}catch(e){$('event-review-status').textContent=e.message;}};
+
+async function reviewNativeRun(save=false){
+ const id=recordings.id||$('recording-source').value;if(!id)throw Error('Stop and open a SPECTRA recording first.');
+ const c=new AbortController();recordings.searchController?.abort();recordings.searchController=c;
+ $('recording-info').textContent='Reviewing the recorded browser run…';
+ const report=await SpectraProcessEvents.nativeReport(recordings.store,id,{signal:c.signal});
+ if(id!==recordings.id&&id!==$('recording-source').value)throw Error('Selected recording changed.');
+ $('recording-result').textContent=JSON.stringify(report,null,2);
+ if(save)download('spectra-browser-run.json',JSON.stringify(report,null,2));
+ else $('recording-info').textContent=report.recording.records+' observations · '+report.activities.length+' model events shown · '+report.omittedActivities+' further events remain in the original recording. '+report.notice;
+}
+$('recording-native-report').onclick=()=>reviewNativeRun().catch(recordingError);
+$('recording-native-export').onclick=()=>reviewNativeRun(true).catch(recordingError);
+
+$('recording-context-go').onclick=async()=>{try{const id=recordings.id,row=recordings.row,hash=state.hash;if(!id||!row)throw Error('Select a model event first.');const c=new AbortController();recordings.searchController?.abort();recordings.searchController=c;const target=await SpectraProcessEvents.previousInstructionBytes(recordings.store,id,row,hash,{signal:c.signal});if(id!==recordings.id||row!==recordings.row||hash!==state.hash)throw Error('Sample or selected event changed.');$('recording-result').textContent=JSON.stringify(target,null,2);goHex(target.offset);}catch(e){recordingError(e);}};

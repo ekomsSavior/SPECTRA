@@ -12,6 +12,8 @@ The tools are for everyone. No account, paid tier, or paid API is required. Begi
 
 **Your samples stay in your browser.** Parsing, disassembly, decompilation, detection, and emulation run locally. The analysis app does not upload samples or include telemetry. The Church serves the engine assets; Cloudflare receives normal website delivery metadata. A complete offline release is available too.
 
+Supported debugger experiments can be recorded and reviewed directly in the browser, without a Process Monitor export. Run reports connect virtual file/module outcomes and unsupported stops with recorded instruction context; portable recordings preserve the original observations. These are emulator observations, not host monitoring or a complete Windows environment. See [browser-run investigations](docs/PROCESS-EVENTS.md).
+
 ## Start with a question. Follow the evidence.
 
 1. **Open a file**, or head to **Training ground** and choose a benign exercise with source and a walkthrough.

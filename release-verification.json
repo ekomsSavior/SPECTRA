@@ -67,5 +67,40 @@
   ],
   "appSha256": "c3095e9d918ae1895f98fd2f1bb7c3d6b75057a2c5e97d4ab5c7333ff7246b91",
   "sourceCommit": "6dd3f46",
-  "verifiedAt": "2026-12-14T02:17:08.240773+00:00"
+  "verifiedAt": "2026-12-14T02:17:08.240773+00:00",
+  "localCandidate": {
+    "version": "0.23",
+    "date": "2026-12-14",
+    "status": "Locally implemented and automatically tested; not published. Browser validation blocked by local listener permission.",
+    "checksPassed": 556,
+    "testGroups": {
+      "nodeTests": 527,
+      "managedWasm": 7,
+      "managedDependencies": 8,
+      "harnessMetadata": 14
+    },
+    "verification": [
+      "Full regression suite passed with 526 Node tests; final expanded native-capture group passed 8 checks, replacing its earlier 7.",
+      "Affected process workflow (11) and XML (16) checks passed after final changes.",
+      "Source and offline ZIP CRC verification passed; all source/DiE manifest part sizes and SHA-256 hashes verified."
+    ],
+    "packages": {
+      "source": {
+        "name": "spectra-v0.23-source.zip",
+        "bytes": 51219136,
+        "sha256": "31c472a73f351d51237dc49fb3c569b3fadb37bf7efcbf146fb9bea7e79de1b0"
+      },
+      "offline": {
+        "name": "spectra-v0.23-offline.zip",
+        "bytes": 89666490,
+        "sha256": "2fd93a2af2d54195959c4d44528beff59898f9563a661fd8e6fe49c4bee9badf"
+      }
+    },
+    "pending": [
+      "Browser UI and live-site checks",
+      "Physical device and accessibility acceptance",
+      "Website and GitHub publication; Church Git still deferred"
+    ],
+    "previousPublishedVersion": "0.22"
+  }
 }

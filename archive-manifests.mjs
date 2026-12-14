@@ -1,5 +1,32 @@
 // Generated release manifests.
 export const ARCHIVES={
+  "/debugger-source.zip": {
+    "name": "spectra-v0.23-source.zip",
+    "bytes": 51219136,
+    "sha256": "31c472a73f351d51237dc49fb3c569b3fadb37bf7efcbf146fb9bea7e79de1b0",
+    "parts": [
+      {
+        "path": "/engines/v018/downloads/source-part-00-62a15a59257a8c49.bin",
+        "bytes": 16777216,
+        "sha256": "62a15a59257a8c49817aa8b5b5fac3c2e5ce6c0d22ffad34721c4fbcdb95b387"
+      },
+      {
+        "path": "/engines/v018/downloads/source-part-01-8179dc5759512a54.bin",
+        "bytes": 16777216,
+        "sha256": "8179dc5759512a547346cd78d2b7644bf43cecf9f597862379fea3e43c5ab9d8"
+      },
+      {
+        "path": "/engines/v018/downloads/source-part-02-5deb4a05061b93ba.bin",
+        "bytes": 16777216,
+        "sha256": "5deb4a05061b93ba7e82610c11d00a3cca34171e35cbda7fb73aebb96a601aed"
+      },
+      {
+        "path": "/engines/v018/downloads/source-part-03-93558e040b3a2d45.bin",
+        "bytes": 887488,
+        "sha256": "93558e040b3a2d45c14b9e50ed8e1baf1d3ba93961b9d0d6ad0af9a9fc1a5ff9"
+      }
+    ]
+  },
   "/detection-source.zip": {
     "name": "spectra-v0.8-detection-source.zip",
     "bytes": 512138304,
@@ -159,33 +186,6 @@ export const ARCHIVES={
         "path": "/engines/v018/downloads/die-source-part-30-039b911f59eac233.bin",
         "bytes": 8821824,
         "sha256": "039b911f59eac233592249938c1ee0c8ef4122a62ca4fb654cbdeeea888d9255"
-      }
-    ]
-  },
-  "/debugger-source.zip": {
-    "name": "spectra-v0.22-source.zip",
-    "bytes": 51210384,
-    "sha256": "a757b3151e253873ff312496fd0b20b062bc9f06fce8b5dfcd0ce0018e0a0a05",
-    "parts": [
-      {
-        "path": "/engines/v018/downloads/source-part-00-b4b09cbc6c4883da.bin",
-        "bytes": 16777216,
-        "sha256": "b4b09cbc6c4883da6e1c5a3fc6d75b0cd07443fcbc3f837ec111c046fe90e03a"
-      },
-      {
-        "path": "/engines/v018/downloads/source-part-01-500645cb665b7926.bin",
-        "bytes": 16777216,
-        "sha256": "500645cb665b7926206c9e3f5f324deff489e26f6901aa7c4275657d6f46b3eb"
-      },
-      {
-        "path": "/engines/v018/downloads/source-part-02-fc7c456179d920e6.bin",
-        "bytes": 16777216,
-        "sha256": "fc7c456179d920e630ab28ad05cb997ba2cd12d70ad23380691b405ef701ab2f"
-      },
-      {
-        "path": "/engines/v018/downloads/source-part-03-71aa769631809d75.bin",
-        "bytes": 878736,
-        "sha256": "71aa769631809d751810f4c0671a30f96d75de1b7e5fba7d2f7fedd739125cdc"
       }
     ]
   }
