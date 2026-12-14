@@ -1,6 +1,6 @@
 {
   "version": "0.23",
-  "status": "Local browser acceptance passed; website/GitHub publication in progress; Church Git deferred",
+  "status": "Published website and GitHub; local and live browser checks passed; Church Git deferred",
   "site": "https://spectra.churchofmalware.org/",
   "checksPassed": 556,
   "testGroups": {
@@ -9,7 +9,7 @@
     "managedDependencies": 8,
     "harnessMetadata": 14
   },
-  "sourceCommit": "385a2dd",
+  "sourceCommit": "330e74a",
   "browserQA": [
     "Actual benign Windows demo recorded 36 observations, including 28 instructions and 6 model events",
     "Report retains virtual file path, raw return values, instruction context and explicit emulator provenance",
@@ -19,17 +19,28 @@
     "No local application console errors observed"
   ],
   "pendingAcceptance": [
-    "Live browser deployment check",
     "Physical device and accessibility acceptance for this route",
     "Broader real client environment/dependency support",
     "Independent real Procmon XML corpus for optional importer"
   ],
   "publication": {
     "website": {
-      "status": "pending"
+      "status": "published and live workflow verified",
+      "workerVersion": "dd4c4862-4b44-4abd-931e-7292702f3532",
+      "url": "https://spectra.churchofmalware.org/?v=0.23#debugger",
+      "checks": [
+        "Cloudflare verification cleared automatically; no CAPTCHA interaction required",
+        "Actual Windows demo recorded 36 ordered observations and six model events",
+        "Run report preserves file paths, results, instruction context and emulator provenance",
+        "Original-byte navigation resolves CreateFile context to file offset 0x24f",
+        "Published run report downloads as JSON",
+        "Production recording survives full reload and report review without rerunning the sample",
+        "No application console errors observed"
+      ]
     },
     "github": {
-      "status": "pending"
+      "status": "source published",
+      "commit": "330e74a"
     },
     "churchGit": {
       "status": "deferred at user request",
@@ -59,5 +70,6 @@
     "Affected process workflow (11) and XML (16) checks passed after final changes.",
     "Source and offline ZIP CRC verification passed; all source/DiE manifest part sizes and SHA-256 hashes verified."
   ],
-  "appSha256": "74dc17dd3eee7eee1cec804bbd63f53b77c577fd0f1a3ae41e0c735068d0dec1"
+  "appSha256": "74dc17dd3eee7eee1cec804bbd63f53b77c577fd0f1a3ae41e0c735068d0dec1",
+  "verifiedAt": "2026-12-14T09:33:29.802131+00:00"
 }
