@@ -1,6 +1,6 @@
 {
   "version": "0.21",
-  "status": "Tested; publication prepared",
+  "status": "Published website and GitHub; live browser checks passed; Church Git deferred at user request",
   "site": "https://spectra.churchofmalware.org/",
   "checksPassed": 532,
   "testGroups": {
@@ -16,7 +16,8 @@
     "Recording export/import preserves notes and filters",
     "Full workspace save/resume retains sample and opened reviewed recordings",
     "Experiment plan export/import is inert until consent; reviewed setup applies without sample execution",
-    "No application console errors in tested route"
+    "No application console errors in tested route",
+    "Saved code hypothesis navigates to matching decoded entry at 0x140001000"
   ],
   "pendingAcceptance": [
     "Physical iPad/phone and assistive technology checks for this route",
@@ -25,10 +26,19 @@
   ],
   "publication": {
     "website": {
-      "status": "prepared"
+      "status": "deployed and live browser verified",
+      "workerVersion": "64fe3362-3ba0-4748-badb-3811f8582b56",
+      "liveChecks": [
+        "Automatic Cloudflare verification completed without weakening protections",
+        "Synthetic process walkthrough: three intervals, explicit child link, separate reused PID",
+        "Instance filter retains only helper events 5\u20137",
+        "Event note saved with the selected recording",
+        "Portable plan opened inertly and applied only after review to the matching sample; no execution"
+      ]
     },
     "github": {
-      "status": "prepared"
+      "status": "source published",
+      "commit": "f4a7424"
     },
     "churchGit": {
       "status": "deferred at user request",
@@ -50,7 +60,10 @@
   "edgeProtections": "Existing challenge and five rate-limit bindings retained; dry run passed",
   "verificationNotes": [
     "Full regression run passed with nine initial process checks; eleven final process checks and affected recording/project/edge/download checks passed after final changes",
-    "Viewport override did not produce a phone-sized viewport in this browser; no new phone-layout acceptance claimed"
+    "Viewport override did not produce a phone-sized viewport in this browser; no new phone-layout acceptance claimed",
+    "Live console diagnostics came from Cloudflare challenge scripts; no SPECTRA application error observed in checked workflows"
   ],
-  "appSha256": "8210ed78e1829cafb9218163c379603db399e76cc6872e70848001027dd95316"
+  "appSha256": "8210ed78e1829cafb9218163c379603db399e76cc6872e70848001027dd95316",
+  "sourceCommit": "f4a7424",
+  "verifiedAt": "2026-12-14T01:08:23.433873+00:00"
 }
