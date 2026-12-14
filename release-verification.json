@@ -1,6 +1,6 @@
 {
   "version": "0.22",
-  "status": "Published website and GitHub; final live browser check awaits Cloudflare verification",
+  "status": "Published website and GitHub; local and live browser checks passed; Church Git deferred",
   "site": "https://spectra.churchofmalware.org/",
   "checksPassed": 548,
   "testGroups": {
@@ -26,9 +26,17 @@
   ],
   "publication": {
     "website": {
-      "status": "deployed; final live browser check pending human-verification approval",
+      "status": "deployed and live browser verified",
       "workerVersion": "578b655f-340c-44b6-8858-689fa3845ab2",
-      "liveChecks": []
+      "liveChecks": [
+        "Verification gate was already clear on reconnection; no checkbox interaction needed",
+        "Native browser XML import retains supplied frames and unresolved kernel module",
+        "Matching benign executable loaded without sample execution",
+        "Read-only worker validates actual local image hash and saves explicit analyst binding",
+        "Runtime 0x7ff612341009 maps to RVA 0x1009, static VA 0x140001009 and file offset 0x409",
+        "Disassembly selects mov rax, qword ptr [rbp] at the expected address",
+        "No application console errors observed in the checked live route"
+      ]
     },
     "github": {
       "status": "source published",
@@ -59,5 +67,5 @@
   ],
   "appSha256": "c3095e9d918ae1895f98fd2f1bb7c3d6b75057a2c5e97d4ab5c7333ff7246b91",
   "sourceCommit": "6dd3f46",
-  "verifiedAt": "2026-12-14T01:57:25.188318+00:00"
+  "verifiedAt": "2026-12-14T02:17:08.240773+00:00"
 }
