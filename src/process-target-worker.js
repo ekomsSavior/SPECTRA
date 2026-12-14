@@ -1,0 +1,2 @@
+/* Read-only stack-to-image mapping. No sample execution or replay. */
+self.onmessage=async({data})=>{try{const bytes=new Uint8Array(data.buffer),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join(''),image=SpectraCrashImage.parseImage(bytes),target=SpectraProcessXml.target(data.process,data.frame,data.binding,image,hash);self.postMessage({ok:true,target});}catch(e){self.postMessage({ok:false,error:e.message||String(e)});}};

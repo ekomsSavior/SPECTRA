@@ -1,44 +1,35 @@
 {
-  "version": "0.21",
-  "status": "Published website and GitHub; live browser checks passed; Church Git deferred at user request",
+  "version": "0.22",
+  "status": "Tested; publication prepared",
   "site": "https://spectra.churchofmalware.org/",
-  "checksPassed": 532,
+  "checksPassed": 548,
   "testGroups": {
-    "nodeTests": 503,
+    "nodeTests": 519,
     "managedWasm": 7,
     "managedDependencies": 8,
     "harnessMetadata": 14
   },
   "browserQA": [
-    "Synthetic process inventory: explicit parent link and separate reused PID intervals",
-    "Instance selection filters PID plus sequence range",
-    "Event bookmarks and sample-bound hypotheses persist after reload",
-    "Recording export/import preserves notes and filters",
-    "Full workspace save/resume retains sample and opened reviewed recordings",
-    "Experiment plan export/import is inert until consent; reviewed setup applies without sample execution",
-    "No application console errors in tested route",
-    "Saved code hypothesis navigates to matching decoded entry at 0x140001000"
+    "Native browser XML parser imports the synthetic process/module/stack fixture",
+    "Explicit local sample replacement retains selected capture evidence",
+    "Worker hashes local PE bytes and saves a reviewed module binding",
+    "Relocated return address 0x7ff612341009 maps to RVA 0x1009, static VA 0x140001009 and file offset 0x409",
+    "Code navigation selects mov rax, qword ptr [rbp] in the matching benign executable",
+    "Recording export/import retains stack fields and analyst binding, then reopens the same code",
+    "No application console errors observed in local checks"
   ],
   "pendingAcceptance": [
-    "Physical iPad/phone and assistive technology checks for this route",
-    "Native PML/ETL readers and capture-backed event stack/module correlation",
-    "Full native process environments and process-profile time travel"
+    "Independent real Procmon XML exports across versions",
+    "Physical iPad/phone and assistive technology checks for this workflow",
+    "Capture-backed module load/unload timelines",
+    "Native PML/ETL readers and independently matched event-stack PDB/source integration"
   ],
   "publication": {
     "website": {
-      "status": "deployed and live browser verified",
-      "workerVersion": "64fe3362-3ba0-4748-badb-3811f8582b56",
-      "liveChecks": [
-        "Automatic Cloudflare verification completed without weakening protections",
-        "Synthetic process walkthrough: three intervals, explicit child link, separate reused PID",
-        "Instance filter retains only helper events 5\u20137",
-        "Event note saved with the selected recording",
-        "Portable plan opened inertly and applied only after review to the matching sample; no execution"
-      ]
+      "status": "prepared"
     },
     "github": {
-      "status": "source published",
-      "commit": "f4a7424"
+      "status": "prepared"
     },
     "churchGit": {
       "status": "deferred at user request",
@@ -47,23 +38,21 @@
   },
   "packages": {
     "source": {
-      "bytes": 51194558,
-      "sha256": "2a0729fa8b26c591c549b7a724fdd497a5c4881e36e0bca8db2e42c1b0824bb8"
+      "bytes": 51210384,
+      "sha256": "a757b3151e253873ff312496fd0b20b062bc9f06fce8b5dfcd0ce0018e0a0a05"
     },
     "offline": {
-      "bytes": 89626754,
-      "sha256": "4e2749c7d5875e2b75c93224d1865c304c5d60c4df6383e82169f615efaeaf5b"
+      "bytes": 89655052,
+      "sha256": "0853d0b9e009630847ea09bada89e34e419893a5f6e6c3c0498936fd465fd27c"
     }
   },
-  "fixtureProvenance": "Hand-authored synthetic CSV; no native target code executed",
+  "fixtureProvenance": "Hand-authored synthetic XML based on independently documented export structure; module extent matches our benign compiler-generated PE. No real Windows capture or native execution generated the fixture.",
   "ctfWorkerChanged": false,
-  "edgeProtections": "Existing challenge and five rate-limit bindings retained; dry run passed",
+  "edgeProtections": "Existing challenge and all five rate-limit bindings retained; dry run passed",
   "verificationNotes": [
-    "Full regression run passed with nine initial process checks; eleven final process checks and affected recording/project/edge/download checks passed after final changes",
-    "Viewport override did not produce a phone-sized viewport in this browser; no new phone-layout acceptance claimed",
-    "Live console diagnostics came from Cloudflare challenge scripts; no SPECTRA application error observed in checked workflows"
+    "Full suite passed with fourteen initial XML checks; sixteen final XML/worker checks and affected process/recording/project/edge/download checks passed after integration changes",
+    "Browser file picker was slow; final recording re-import and navigation succeeded",
+    "XML reader is experimental and bounded to 4 MiB input; DOM parsing occurs in memory; image hashing and mapping run in a dedicated read-only worker"
   ],
-  "appSha256": "8210ed78e1829cafb9218163c379603db399e76cc6872e70848001027dd95316",
-  "sourceCommit": "f4a7424",
-  "verifiedAt": "2026-12-14T01:08:23.433873+00:00"
+  "appSha256": "c3095e9d918ae1895f98fd2f1bb7c3d6b75057a2c5e97d4ab5c7333ff7246b91"
 }

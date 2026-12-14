@@ -1,3 +1,9 @@
+## v0.22 experimental Procmon XML and event stacks
+
+Implemented: bounded XML event/process/module/stack inspection, producer ProcessIndex filtering, explicit parent indices, analyst-bound local image mapping through ASLR into file-backed executable code, portable module assumptions and a synthetic stack walkthrough. XML cannot authenticate local executable bytes; links retain that limitation.
+
+Next: independent real exported XML corpus and version coverage; capture-backed module lifetime validation; separately evaluated PML/ETL readers; matching symbol/source integration for event stacks; physical-device and accessibility checks.
+
 ## v0.21 connected process investigations
 
 Implemented: activity categories, include/exclude and sequence filters, saved recording reviews, observed process intervals with explicit parent evidence, PID-reuse separation, operation/path comparison keys, portable event notes and sample-hash-bound analyst code hypotheses, debugger start-address preparation, experiment-plan export and a synthetic process walkthrough. Projects retain event filters; opened recording exports retain their review metadata.
