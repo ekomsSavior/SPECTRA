@@ -1,0 +1,11 @@
+Time of Day,Process Name,PID,Operation,Path,Result,Detail,Parent PID
+10:00:00.000,research-client.exe,42,Process Start,,SUCCESS,Command line: research-client.exe --offline,1
+10:00:00.010,research-client.exe,42,CreateFile,C:\lab\config.json,SUCCESS,Read access,
+10:00:00.020,research-client.exe,42,RegOpenKey,HKCU\Software\SPECTRA-Lab,NAME NOT FOUND,Configuration fallback,
+10:00:00.030,research-client.exe,42,CreateFile,C:\lab\optional.dll,NAME NOT FOUND,Optional dependency probe,
+10:00:00.040,research-client.exe,42,Load Image,C:\lab\research-client.exe,SUCCESS,Teaching record only,
+10:00:00.050,helper.exe,84,Process Start,,SUCCESS,Command line: helper.exe --offline,42
+10:00:00.060,helper.exe,84,WriteFile,C:\lab\report.txt,SUCCESS,Length: 4,
+10:00:00.070,helper.exe,84,Process Exit,,SUCCESS,Exit Status: 0,
+10:00:00.080,research-client.exe,42,Process Exit,,SUCCESS,Exit Status: 0,
+10:00:01.000,unrelated.exe,84,Process Start,,SUCCESS,Reused PID; separate observed interval,1

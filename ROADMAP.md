@@ -1,3 +1,9 @@
+## v0.21 connected process investigations
+
+Implemented: activity categories, include/exclude and sequence filters, saved recording reviews, observed process intervals with explicit parent evidence, PID-reuse separation, operation/path comparison keys, portable event notes and sample-hash-bound analyst code hypotheses, debugger start-address preparation, experiment-plan export and a synthetic process walkthrough. Projects retain event filters; opened recording exports retain their review metadata.
+
+Still open: native PML/ETL readers, automatic capture stack/module-to-code correlation, full native process execution, process-profile time travel, and physical-device validation of this route. Event plans do not recreate runtime inputs or replay state. Existing checkpoint verification and environment preflight remain the path to supported experiments.
+
 # SPECTRA community RE roadmap
 
 Current release candidate: v0.20 expands read-only crash inspection with experimental x64 metadata unwind, matching-image links, portable crash cases, nested types, captured-memory search/comparison, Process Monitor CSV queries and verified portable routine histories. v0.18 Android reconstruction and v0.17 routine history remain available. The beginner/intermediate books and field guide are published. Physical device results from older releases do not validate new crash-inspection memory use or assistive-technology behavior.

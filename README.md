@@ -2,6 +2,8 @@
 
 **Reverse engineering in your browser. Free, open source, and built for the community.**
 
+For Nightmare Eclipse — and everyone who deserves the tools to learn.
+
 [Open SPECTRA](https://spectra.churchofmalware.org/) · [Read the field guide](https://spectra.churchofmalware.org/guide.html) · [Church Git](https://git.churchofmalware.org/ek0mssavi0r/SPECTRA) · [GitHub](https://github.com/ekomsSavior/SPECTRA)
 
 SPECTRA is the [Church of Malware](https://churchofmalware.org/)'s reverse-engineering workbench. Inspect a binary, follow its strings into code, reconstruct functions, test a routine, and keep the evidence together in one workspace. Use it for malware analysis, software research, firmware inspection, patch comparison, or your first look inside a compiled program.
@@ -80,7 +82,7 @@ Save typed-memory bookmarks and notes in a **portable crash case**, choosing dum
 
 **Notebook and the Investigation library** preserve notes, annotations, settings, recovered layers, decompiled output, and experiments. Keep named investigations and revisions locally, or export portable projects. Autosave is optional; export work you need to keep because browser storage can be cleared or evicted.
 
-**Persistent recordings** retain ordered instruction observations, model events, edits, stops, and mapping changes within an explicit budget. Browse and search saved segments, compare runs with event alignment, and import/export checksummed NDJSON. x64dbg, Chrome trace-event JSON and English-column Process Monitor CSV adapters bring external observations into the workbench. Filter recorded process/thread IDs, operations, paths and results; save reusable queries. CSV order and raw clock text remain intact, with absent stacks and process lifetimes explicitly unknown. Imported evidence remains labeled unverified; trace import does not run a sample or create a replay checkpoint. Recordings are not time-travel debugging.
+**Persistent recordings** retain ordered instruction observations, model events, edits, stops, and mapping changes within an explicit budget. Browse and search saved segments, compare runs with event alignment, and import/export checksummed NDJSON. x64dbg, Chrome trace-event JSON and English-column Process Monitor CSV adapters bring external observations into the workbench. Filter recorded process/thread IDs, activity categories, operations, paths and results; exclude noise and save reusable queries. Inspect observed process intervals and explicitly supplied parent relationships without combining reused PIDs. Bookmark events with notes and sample-hash-bound analyst code links, then prepare a reviewed debugger start address or export an experiment plan. Review notes and filters travel with checksummed recordings and projects. A benign process walkthrough explains the route. CSV order and raw clock text remain intact, with absent stacks and process lifetimes explicitly unknown. Imported evidence remains labeled unverified; trace import does not run a sample or create a replay checkpoint. Recordings are not time-travel debugging.
 
 **Selective evidence bundles** let you choose findings, samples, recovered files, dependencies, analysis, experiments, traces, and lesson progress separately. Review a prepared inventory with per-file sizes and SHA-256 hashes before exporting. ZIP writing is incremental, with cancellation and incomplete-file checks. Choosing categories is not automatic redaction of their contents.
 
