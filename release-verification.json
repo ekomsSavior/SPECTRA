@@ -1,6 +1,6 @@
 {
   "version": "0.22",
-  "status": "Tested; publication prepared",
+  "status": "Published website and GitHub; final live browser check awaits Cloudflare verification",
   "site": "https://spectra.churchofmalware.org/",
   "checksPassed": 548,
   "testGroups": {
@@ -26,10 +26,13 @@
   ],
   "publication": {
     "website": {
-      "status": "prepared"
+      "status": "deployed; final live browser check pending human-verification approval",
+      "workerVersion": "578b655f-340c-44b6-8858-689fa3845ab2",
+      "liveChecks": []
     },
     "github": {
-      "status": "prepared"
+      "status": "source published",
+      "commit": "6dd3f46"
     },
     "churchGit": {
       "status": "deferred at user request",
@@ -54,5 +57,7 @@
     "Browser file picker was slow; final recording re-import and navigation succeeded",
     "XML reader is experimental and bounded to 4 MiB input; DOM parsing occurs in memory; image hashing and mapping run in a dedicated read-only worker"
   ],
-  "appSha256": "c3095e9d918ae1895f98fd2f1bb7c3d6b75057a2c5e97d4ab5c7333ff7246b91"
+  "appSha256": "c3095e9d918ae1895f98fd2f1bb7c3d6b75057a2c5e97d4ab5c7333ff7246b91",
+  "sourceCommit": "6dd3f46",
+  "verifiedAt": "2026-12-14T01:57:25.188318+00:00"
 }
