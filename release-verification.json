@@ -1,46 +1,35 @@
 {
-  "version": "0.22",
-  "status": "Published website and GitHub; local and live browser checks passed; Church Git deferred",
+  "version": "0.23",
+  "status": "Local browser acceptance passed; website/GitHub publication in progress; Church Git deferred",
   "site": "https://spectra.churchofmalware.org/",
-  "checksPassed": 548,
+  "checksPassed": 556,
   "testGroups": {
-    "nodeTests": 519,
+    "nodeTests": 527,
     "managedWasm": 7,
     "managedDependencies": 8,
     "harnessMetadata": 14
   },
+  "sourceCommit": "385a2dd",
   "browserQA": [
-    "Native browser XML parser imports the synthetic process/module/stack fixture",
-    "Explicit local sample replacement retains selected capture evidence",
-    "Worker hashes local PE bytes and saves a reviewed module binding",
-    "Relocated return address 0x7ff612341009 maps to RVA 0x1009, static VA 0x140001009 and file offset 0x409",
-    "Code navigation selects mov rax, qword ptr [rbp] in the matching benign executable",
-    "Recording export/import retains stack fields and analyst binding, then reopens the same code",
-    "No application console errors observed in local checks"
+    "Actual benign Windows demo recorded 36 observations, including 28 instructions and 6 model events",
+    "Report retains virtual file path, raw return values, instruction context and explicit emulator provenance",
+    "Original bytes for CreateFile preceding instruction resolve to file offset 0x24f in Hex explorer",
+    "JSON download validated with 36 observations and 6 activities",
+    "Recording reopened after full page reload and report reviewed without executing the sample again",
+    "No local application console errors observed"
   ],
   "pendingAcceptance": [
-    "Independent real Procmon XML exports across versions",
-    "Physical iPad/phone and assistive technology checks for this workflow",
-    "Capture-backed module load/unload timelines",
-    "Native PML/ETL readers and independently matched event-stack PDB/source integration"
+    "Live browser deployment check",
+    "Physical device and accessibility acceptance for this route",
+    "Broader real client environment/dependency support",
+    "Independent real Procmon XML corpus for optional importer"
   ],
   "publication": {
     "website": {
-      "status": "deployed and live browser verified",
-      "workerVersion": "578b655f-340c-44b6-8858-689fa3845ab2",
-      "liveChecks": [
-        "Verification gate was already clear on reconnection; no checkbox interaction needed",
-        "Native browser XML import retains supplied frames and unresolved kernel module",
-        "Matching benign executable loaded without sample execution",
-        "Read-only worker validates actual local image hash and saves explicit analyst binding",
-        "Runtime 0x7ff612341009 maps to RVA 0x1009, static VA 0x140001009 and file offset 0x409",
-        "Disassembly selects mov rax, qword ptr [rbp] at the expected address",
-        "No application console errors observed in the checked live route"
-      ]
+      "status": "pending"
     },
     "github": {
-      "status": "source published",
-      "commit": "6dd3f46"
+      "status": "pending"
     },
     "churchGit": {
       "status": "deferred at user request",
@@ -49,58 +38,26 @@
   },
   "packages": {
     "source": {
-      "bytes": 51210384,
-      "sha256": "a757b3151e253873ff312496fd0b20b062bc9f06fce8b5dfcd0ce0018e0a0a05"
+      "name": "spectra-v0.23-source.zip",
+      "bytes": 51219253,
+      "sha256": "8f3537aeeeacdd9b3aa0de9c540e2feca982070dc6d9f6bbf2d4ecdb0aca2d0e"
     },
     "offline": {
-      "bytes": 89655052,
-      "sha256": "0853d0b9e009630847ea09bada89e34e419893a5f6e6c3c0498936fd465fd27c"
+      "name": "spectra-v0.23-offline.zip",
+      "bytes": 89666611,
+      "sha256": "4dfac4f36a4a97f9951e2647345c17bc84cc8272d8a5b4bbb8a2731bcb652678"
     }
   },
-  "fixtureProvenance": "Hand-authored synthetic XML based on independently documented export structure; module extent matches our benign compiler-generated PE. No real Windows capture or native execution generated the fixture.",
+  "previousPublication": {
+    "version": "0.22",
+    "workerVersion": "578b655f-340c-44b6-8858-689fa3845ab2"
+  },
   "ctfWorkerChanged": false,
-  "edgeProtections": "Existing challenge and all five rate-limit bindings retained; dry run passed",
+  "edgeProtections": "Existing challenge and five rate-limit bindings retained; dry run passed",
   "verificationNotes": [
-    "Full suite passed with fourteen initial XML checks; sixteen final XML/worker checks and affected process/recording/project/edge/download checks passed after integration changes",
-    "Browser file picker was slow; final recording re-import and navigation succeeded",
-    "XML reader is experimental and bounded to 4 MiB input; DOM parsing occurs in memory; image hashing and mapping run in a dedicated read-only worker"
+    "Full regression suite passed with 526 Node tests; final expanded native-capture group passed 8 checks, replacing its earlier 7.",
+    "Affected process workflow (11) and XML (16) checks passed after final changes.",
+    "Source and offline ZIP CRC verification passed; all source/DiE manifest part sizes and SHA-256 hashes verified."
   ],
-  "appSha256": "c3095e9d918ae1895f98fd2f1bb7c3d6b75057a2c5e97d4ab5c7333ff7246b91",
-  "sourceCommit": "6dd3f46",
-  "verifiedAt": "2026-12-14T02:17:08.240773+00:00",
-  "localCandidate": {
-    "version": "0.23",
-    "date": "2026-12-14",
-    "status": "Locally implemented and automatically tested; not published. Browser validation blocked by local listener permission.",
-    "checksPassed": 556,
-    "testGroups": {
-      "nodeTests": 527,
-      "managedWasm": 7,
-      "managedDependencies": 8,
-      "harnessMetadata": 14
-    },
-    "verification": [
-      "Full regression suite passed with 526 Node tests; final expanded native-capture group passed 8 checks, replacing its earlier 7.",
-      "Affected process workflow (11) and XML (16) checks passed after final changes.",
-      "Source and offline ZIP CRC verification passed; all source/DiE manifest part sizes and SHA-256 hashes verified."
-    ],
-    "packages": {
-      "source": {
-        "name": "spectra-v0.23-source.zip",
-        "bytes": 51219136,
-        "sha256": "31c472a73f351d51237dc49fb3c569b3fadb37bf7efcbf146fb9bea7e79de1b0"
-      },
-      "offline": {
-        "name": "spectra-v0.23-offline.zip",
-        "bytes": 89666490,
-        "sha256": "2fd93a2af2d54195959c4d44528beff59898f9563a661fd8e6fe49c4bee9badf"
-      }
-    },
-    "pending": [
-      "Browser UI and live-site checks",
-      "Physical device and accessibility acceptance",
-      "Website and GitHub publication; Church Git still deferred"
-    ],
-    "previousPublishedVersion": "0.22"
-  }
+  "appSha256": "74dc17dd3eee7eee1cec804bbd63f53b77c577fd0f1a3ae41e0c735068d0dec1"
 }

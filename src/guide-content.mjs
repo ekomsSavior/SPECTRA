@@ -1,5 +1,5 @@
 import {crashChapter} from './guide-crash.mjs';
-// Crash, symbol, recording and portable-history workflows reviewed for v0.23 local candidate, 14 December 2026.
+// Crash, symbol, recording and portable-history workflows reviewed for v0.23, 14 December 2026.
 // Trusted editorial HTML only; never sample data. Keep existing chapter IDs stable.
 export const guideEdition='SPECTRA 0.23 · Field guide, 14 December 2026';
 export const chapters=[

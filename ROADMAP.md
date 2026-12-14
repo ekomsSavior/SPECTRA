@@ -1,8 +1,8 @@
-## v0.23 browser-run investigation candidate
+## v0.23 browser-run investigations
 
-Implemented locally: first-class reports from native SPECTRA recordings; Windows virtual file/module paths and explicit model outcomes including failed requests; Linux failed-path evidence; per-event emulator boundary and preceding instruction context; bounded/cancellable report review and export. No external producer is needed for supported debugger experiments. Reports preserve imported status and do not claim host monitoring, stack unwinding or verified replay.
+Implemented: first-class reports from native SPECTRA recordings; Windows virtual file/module paths and explicit model outcomes including failed requests; Linux failed-path evidence; per-event emulator boundary and preceding instruction context; bounded/cancellable report review and export. No external producer is needed for supported debugger experiments. Reports preserve imported status and do not claim host monitoring, stack unwinding or verified replay.
 
-Acceptance: actual x86/x64 Windows demo runs, missing file/module and unsupported API cases, Linux missing-path syscall, recording round trip, report bounds/cancellation, complete regression suite and browser controls. Publication is recorded separately in release-verification.json.
+Verified: 556 automated checks; local browser recording, report review/download, original-byte navigation and persistence across full reload. Actual x86/x64 Windows demo runs, missing file/module and unsupported API cases, Linux missing-path syscall, recording round trip and report bounds/cancellation are covered. Publication is recorded separately in release-verification.json.
 
 Next: independent Procmon importer corpus; dependency/OS support based on concrete failing benign clients; genuine stack unwinding for model contexts; module lifetimes and matched symbols; physical device/accessibility validation. An emulator demo cannot replace those checks.
 
